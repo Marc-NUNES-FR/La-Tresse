@@ -3,43 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lapbook — Sarah Cohen (La Tresse)</title>
+  <title>Sarah Cohen — Dossier interactif | La Tresse</title>
   <style>
     :root {
-      --bg: #0c1d33;
-      --bg-grad: #162e4d;
-      --paper: #f7f8fa;
-      --card: #ffffff;
-      --ink: #1a2433;
-      --muted: #4a596e;
-      --gold: #c9a227;
-      --gold-soft: #f9f2d8;
-      --red: #a62639;
-      --red-soft: #fbecef;
-      --blue-soft: #eaf0f7;
-      --border: #d5dce6;
-      --shadow: 0 10px 26px rgba(6, 16, 29, 0.28);
+      --bg: #f8f4ed;
+      --bg-alt: #efe9de;
+      --surface: #ffffff;
+      --surface-soft: #f3eee5;
+      --ink: #1a2230;
+      --ink-muted: #526072;
+      --navy: #0e1d33;
+      --navy-soft: #1a3152;
+      --crimson: #b5333f;
+      --crimson-soft: #fbecef;
+      --gold: #c19621;
+      --gold-soft: #fbf3d9;
+      --slate: #3f6a8c;
+      --slate-soft: #e9f1f7;
+      --border: #ddd4c5;
+      --shadow: 0 12px 32px rgba(14, 29, 51, 0.08);
+      --shadow-lg: 0 22px 54px rgba(14, 29, 51, 0.16);
+      --radius: 18px;
+      --radius-sm: 10px;
       --font-scale: 1;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    body.high-contrast {
-      --bg: #000000;
-      --bg-grad: #000000;
-      --paper: #ffffff;
-      --card: #ffffff;
+    body.theme-dark {
+      --bg: #0c1626;
+      --bg-alt: #122036;
+      --surface: #162640;
+      --surface-soft: #1d3150;
+      --ink: #eef2f7;
+      --ink-muted: #b0bfd4;
+      --navy: #070e19;
+      --navy-soft: #1e3557;
+      --crimson: #e05664;
+      --crimson-soft: #3a1a22;
+      --gold: #e4bc49;
+      --gold-soft: #342b14;
+      --slate: #6da3cc;
+      --slate-soft: #172f46;
+      --border: #2a4060;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    body.theme-contrast {
+      --bg: #ffffff;
+      --bg-alt: #f2f2f2;
+      --surface: #ffffff;
+      --surface-soft: #eeeeee;
       --ink: #000000;
-      --muted: #1f1f1f;
-      --gold: #7a5800;
+      --ink-muted: #1a1a1a;
+      --navy: #000000;
+      --navy-soft: #000000;
+      --crimson: #8f0016;
+      --crimson-soft: #ffe8ec;
+      --gold: #6e5000;
       --gold-soft: #fff6cc;
-      --red: #7a0018;
-      --red-soft: #ffe6eb;
-      --blue-soft: #e6f0ff;
+      --slate: #003866;
+      --slate-soft: #e6f2ff;
       --border: #000000;
+      --shadow: none;
+      --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       font-size: calc(16px * var(--font-scale));
@@ -48,911 +79,2526 @@
 
     body {
       margin: 0;
-      padding: 1.25rem;
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.55;
+      font-family: var(--sans);
       color: var(--ink);
-      background: radial-gradient(circle at top, var(--bg-grad), var(--bg));
-      min-height: 100vh;
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Lien d'évitement clavier / lecteur d'écran */
+    /* Skip link & focus */
     .skip-link {
-      position: absolute;
+      position: fixed;
       left: -9999px;
       top: 0;
+      z-index: 2000;
       background: var(--gold);
       color: #000;
-      padding: 0.6rem 1rem;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      z-index: 1000;
-      border-radius: 0 0 6px 0;
+      font-weight: 700;
+      padding: 0.7rem 1.2rem;
+      border-radius: 0 0 10px 0;
+      text-decoration: none;
     }
-    .skip-link:focus {
-      left: 0;
-    }
+    .skip-link:focus { left: 0; }
 
-    /* Focus clavier très visible */
     :focus-visible {
-      outline: 3px solid var(--red);
-      outline-offset: 2px;
+      outline: 3px solid var(--crimson);
+      outline-offset: 3px;
     }
 
-    .wrapper {
-      max-width: 1320px;
-      margin: 0 auto;
+    /* Top braided progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      z-index: 1200;
+      background: rgba(14, 29, 51, 0.14);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--slate) 100%);
+      transition: width 0.08s linear;
     }
 
-    /* Barre d'accessibilité */
-    .a11y-bar {
+    /* Floating navbar */
+    .topbar {
+      position: sticky;
+      top: 5px;
+      z-index: 1000;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: center;
       justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.6rem 1.25rem;
+      background: rgba(14, 29, 51, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f8f4ed;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    body.theme-contrast .topbar {
+      background: #000000;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .brand {
+      display: flex;
       align-items: center;
-      margin-bottom: 1.25rem;
-      padding: 0.6rem 0.9rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 10px;
-      font-family: Arial, sans-serif;
-      color: #f4f6f9;
+      gap: 0.55rem;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f5d67b;
+      text-decoration: none;
+      letter-spacing: 0.02em;
     }
 
-    body.high-contrast .a11y-bar {
-      background: #000;
-      border: 2px solid #fff;
-    }
-
-    .a11y-group {
+    .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.3rem;
       align-items: center;
     }
-
-    .a11y-btn {
-      background: #ffffff;
-      color: #0c1d33;
-      border: 2px solid var(--gold);
-      border-radius: 6px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.85rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .a11y-btn:hover,
-    .a11y-btn[aria-pressed="true"] {
-      background: var(--gold);
-      color: #000000;
-    }
-
-    .nav-jump {
-      color: #ffffff;
-      text-decoration: underline;
-      font-size: 0.85rem;
-      padding: 0.2rem 0.4rem;
-    }
-
-    /* En-tête */
-    header {
-      text-align: center;
-      color: #f8f9fb;
-      margin-bottom: 1.5rem;
-    }
-
-    header h1 {
-      margin: 0 0 0.35rem;
-      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-      color: #f5d87d;
-      letter-spacing: 0.04em;
-    }
-
-    header p {
-      margin: 0.2rem 0;
-      color: #dce4ef;
-      font-size: 1rem;
-    }
-
-    .tagline {
-      display: inline-block;
-      margin-top: 0.65rem;
-      padding: 0.3rem 0.85rem;
-      border: 1px solid #f5d87d;
-      border-radius: 999px;
-      font-family: Arial, sans-serif;
-      font-size: 0.85rem;
-      color: #ffffff;
-      background: rgba(166, 38, 57, 0.35);
-    }
-
-    /* Triptyque 3 volets */
-    .triptyque {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr 1fr;
-      gap: 1.15rem;
-      align-items: start;
-    }
-
-    .volet {
-      background: var(--paper);
-      border-radius: 10px;
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      border-top: 6px solid var(--red);
-      border-bottom: 2px solid var(--border);
-    }
-
-    .volet-centre {
-      border-top-color: var(--gold);
-    }
-
-    .volet h2 {
-      margin: 0 0 0.75rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 2px solid var(--gold);
-      font-family: Arial, sans-serif;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #0c1d33;
-    }
-
-    body.high-contrast .volet h2 {
-      color: #000;
-    }
-
-    .sub-title {
-      margin: 1.2rem 0 0.55rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--red);
-    }
-
-    .hint {
-      margin: 0 0 0.75rem;
-      font-family: Arial, sans-serif;
+    .nav-links a {
+      color: #e6ecf4;
+      text-decoration: none;
       font-size: 0.82rem;
-      color: var(--muted);
+      font-weight: 600;
+      padding: 0.32rem 0.58rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
     }
 
-    /* Accordéon (Volet gauche) */
-    details.step {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
-      border-radius: 6px;
-      margin-bottom: 0.6rem;
+    .controls {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .ctrl-btn {
+      border: 1px solid rgba(245, 214, 123, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f4ed;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.56rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .ctrl-btn:hover,
+    .ctrl-btn[aria-pressed="true"] {
+      background: #f5d67b;
+      color: #0e1d33;
+      border-color: #f5d67b;
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.5rem 6rem;
+      color: #f9f6f0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(181, 51, 63, 0.32), transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(193, 150, 33, 0.25), transparent 45%),
+        linear-gradient(160deg, #0b1628 0%, #122845 55%, #0c1b30 100%);
       overflow: hidden;
     }
-
-    details.step summary {
-      padding: 0.65rem 0.8rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
+    #snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero-skyline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 170px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      color: var(--ink);
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 214, 123, 0.55);
+      color: #f6dc8d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      margin: 0 0 0.7rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .hero h1 span {
+      color: #f5d67b;
+      font-style: italic;
+    }
+    .hero-lead {
+      font-family: var(--serif);
+      font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+      color: #dce5f1;
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero-badge {
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f2f5f9;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: #f5d67b;
+      color: #0e1d33;
+      box-shadow: 0 10px 24px rgba(245, 214, 123, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #ffe38f; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+    .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.18); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      padding: 0.85rem 0.65rem;
+    }
+    .stat-pill strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      color: #f5d67b;
+      line-height: 1.1;
+    }
+    .stat-pill span {
+      font-size: 0.74rem;
+      color: #d6dfeb;
     }
 
-    details.step summary::-webkit-details-marker {
-      display: none;
+    /* Animated SVG braid divider */
+    .braid-divider {
+      width: 100%;
+      height: 54px;
+      display: block;
+      background: var(--bg);
+      margin-top: -1px;
     }
 
-    details.step summary::after {
-      content: "+";
-      font-size: 1.1rem;
-      color: var(--red);
+    /* Sections */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
     }
-
-    details.step[open] summary {
-      background: var(--red-soft);
+    section.chapter {
+      padding: 4.25rem 0;
+    }
+    section.chapter.alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    details.step[open] summary::after {
-      content: "−";
+    .chapter-header {
+      max-width: 720px;
+      margin-bottom: 2.2rem;
+    }
+    .chapter-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      margin-bottom: 0.35rem;
+    }
+    .chapter-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      margin: 0 0 0.6rem;
+      color: var(--ink);
+    }
+    .chapter-header p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
     }
 
-    details.step p {
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Optional portrait bar + Dossier tabs */
+    .dossier-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: sticky;
+      top: 76px;
+    }
+    .profile-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      margin: 0 auto 0.9rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      color: #f5d67b;
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      border: 4px solid var(--gold);
+      overflow: hidden;
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-card h3 {
+      font-family: var(--serif);
       margin: 0;
-      padding: 0.75rem 0.85rem;
+      font-size: 1.45rem;
+    }
+    .profile-role {
+      font-size: 0.85rem;
+      color: var(--crimson);
+      font-weight: 700;
+      margin: 0.25rem 0 1rem;
+    }
+    .profile-meta {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+    .profile-meta li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .profile-meta span { color: var(--ink-muted); }
+    .profile-meta strong { text-align: right; }
+
+    /* Tabs */
+    .tabs-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem;
+      gap: 0.4rem;
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      padding: 0.65rem 0.9rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--ink); background: rgba(14, 29, 51, 0.06); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #f5d67b;
+    }
+    .tab-panel {
+      padding: 1.5rem;
+    }
+    .tab-panel[hidden] { display: none; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .info-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+    .info-tile h4 {
+      margin: 0 0 0.3rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
+    .info-tile p { margin: 0; font-size: 0.92rem; }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .cast-card {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+    .cast-card.danger { border-left-color: var(--crimson); }
+    .cast-card.ally { border-left-color: var(--slate); }
+    .cast-card h4 { margin: 0 0 0.2rem; font-size: 0.96rem; }
+    .cast-card small { display: block; color: var(--ink-muted); font-weight: 600; margin-bottom: 0.3rem; font-size: 0.78rem; }
+    .cast-card p { margin: 0; font-size: 0.86rem; }
+
+    /* Before / After Metamorphosis Slider */
+    .ba-shell {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .ba-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .ba-top h3 {
+      font-family: var(--serif);
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .ba-quick {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.active,
+    .chip-btn[aria-pressed="true"] {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+    .ba-range-wrap {
+      margin: 0.75rem 0 1.25rem;
+    }
+    .ba-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+    input[type="range"].ba-range {
+      width: 100%;
+      accent-color: var(--crimson);
+      height: 10px;
+      cursor: pointer;
+    }
+    .ba-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .ba-card {
+      border-radius: 14px;
+      padding: 1.25rem;
+      border: 2px solid var(--border);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ba-card.before {
+      background: linear-gradient(155deg, var(--slate-soft), var(--surface));
+    }
+    .ba-card.after {
+      background: linear-gradient(155deg, var(--gold-soft), var(--surface));
+    }
+    .ba-card h4 {
+      margin: 0 0 0.6rem;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+    .ba-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+    }
+    .ba-card li { margin-bottom: 0.42rem; }
+    .ba-meter {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--crimson);
+      padding: 0.55rem 0.9rem;
+      background: var(--crimson-soft);
+      border-radius: 10px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2.1rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.72rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 3px;
+      background: linear-gradient(180deg, var(--slate), var(--crimson), var(--gold));
+      border-radius: 3px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .tl-item.open { border-color: var(--crimson); }
+    .tl-dot {
+      position: absolute;
+      left: -1.8rem;
+      top: 1.25rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 4px solid var(--crimson);
+      z-index: 2;
+    }
+    .tl-item.phase-up .tl-dot { border-color: var(--gold); }
+    .tl-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .tl-trigger:hover { background: var(--surface-soft); }
+    .tl-meta {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
+    .tl-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+    .tl-plus {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--crimson);
+    }
+    .tl-body {
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .tl-body[hidden] { display: none; }
+    .tl-body p { margin: 0.9rem 0; font-size: 0.95rem; }
+    .tl-quote {
+      margin: 0.85rem 0;
+      padding: 0.8rem 1rem;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.96rem;
+    }
+    .tension-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 0.75rem;
+    }
+    .tension-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      max-width: 240px;
+    }
+    .tension-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--crimson));
+    }
+    .decode-btn {
+      margin-top: 0.85rem;
+      background: var(--slate-soft);
+      color: var(--ink);
+      border: 1px solid var(--slate);
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .decode-note {
+      margin-top: 0.6rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--slate-soft);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .decode-note[hidden] { display: none; }
+
+    /* Objects Museum Grid */
+    .objects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+    .obj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .obj-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+    .obj-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 0.35rem;
+    }
+    .obj-kicker {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
+    .obj-card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.18rem;
+    }
+    .obj-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+    .obj-cta {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    /* Interactive Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(8, 17, 30, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 0.35rem;
+    }
+    .modal-box h3 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      margin: 0 2.5rem 0.75rem 0;
+    }
+    .wig-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 0.75rem;
+    }
+    .wig-detail {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
       font-size: 0.92rem;
     }
 
-    /* Cartes d'information simples */
-    .note-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 6px;
-      padding: 0.75rem 0.9rem;
-      font-size: 0.9rem;
-      margin-top: 0.6rem;
+    /* Interactive Map (Inde -> Sicile -> Montréal) */
+    .map-card {
+      background: linear-gradient(155deg, #0d1d34, #173052);
+      color: #f4f6fa;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(245, 214, 123, 0.35);
     }
-
-    .note-box.blue {
-      background: var(--blue-soft);
-      border-left-color: #0c1d33;
-    }
-
-    .note-box strong {
-      font-family: Arial, sans-serif;
-    }
-
-    /* Emplacement portrait SVG (ou photo sarah.jpg optionnelle) */
-    .portrait-frame {
-      background: var(--card);
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      padding: 0.75rem;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .portrait-frame img {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto 0.5rem;
-    }
-
-    .portrait-frame figcaption {
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* Cartes interactives du portrait (accessibles clic + clavier) */
-    .portrait-grid {
+    .map-layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem;
-    }
-
-    .flip-btn {
-      width: 100%;
-      min-height: 112px;
-      padding: 0.75rem;
-      border-radius: 8px;
-      border: 2px solid var(--gold);
-      background: #0c1d33;
-      color: #ffffff;
-      cursor: pointer;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.25rem;
       align-items: center;
-      font-family: inherit;
-      transition: background 0.2s ease, transform 0.15s ease;
     }
-
-    body.high-contrast .flip-btn {
-      background: #000000;
-      border-color: #000000;
-    }
-
-    .flip-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .flip-btn[aria-expanded="true"] {
-      background: var(--card);
-      color: var(--ink);
-      border-color: var(--red);
-      text-align: left;
-      align-items: flex-start;
-    }
-
-    .flip-btn .front-label {
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      font-size: 0.95rem;
-    }
-
-    .flip-btn .tap-hint {
-      font-family: Arial, sans-serif;
-      font-size: 0.72rem;
-      opacity: 0.85;
-      margin-top: 0.25rem;
-    }
-
-    .flip-btn .back-text {
-      display: none;
-      font-size: 0.86rem;
-      line-height: 1.45;
-      margin-top: 0.25rem;
-    }
-
-    .flip-btn[aria-expanded="true"] .tap-hint {
-      display: none;
-    }
-
-    .flip-btn[aria-expanded="true"] .front-label {
-      color: var(--red);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-    }
-
-    .flip-btn[aria-expanded="true"] .back-text {
-      display: block;
-    }
-
-    /* Symboles SVG */
-    .symbols-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      margin-top: 0.65rem;
-    }
-
-    .symbol-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 0.25rem;
-      text-align: center;
-      font-family: Arial, sans-serif;
-      font-size: 0.72rem;
-      color: var(--ink);
-    }
-
-    .symbol-card svg {
-      display: block;
-      margin: 0 auto 0.25rem;
-    }
-
-    /* Enveloppe à citations (Volet droit) */
-    .envelope-btn {
+    .map-svg {
       width: 100%;
-      background: var(--gold-soft);
-      border: 2px dashed var(--gold);
-      border-radius: 8px;
-      padding: 0.9rem;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      color: #4f3a00;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
+      height: auto;
+      display: block;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-
-    .envelope-btn:hover {
-      background: #f3e6b3;
+    .route-dash {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 18s linear infinite;
     }
-
-    .quote-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 6px;
-      padding: 0.9rem;
-      margin-top: 0.7rem;
-      min-height: 92px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -140; }
     }
-
-    .quote-card blockquote {
-      margin: 0 0 0.35rem;
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
-
-    .quote-meta {
-      font-family: Arial, sans-serif;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .toggle-all-btn {
-      margin-top: 0.5rem;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.35rem 0.65rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.78rem;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .all-quotes-list {
-      margin: 0.65rem 0 0;
-      padding-left: 1.1rem;
-      font-size: 0.85rem;
-    }
-
-    .all-quotes-list li {
-      margin-bottom: 0.45rem;
-    }
-
-    /* Mots-clés interactifs */
-    .tag-list {
+    .map-node { cursor: pointer; }
+    .map-node circle.outer { transition: transform 0.2s ease, opacity 0.2s ease; }
+    .map-node:hover circle.outer { opacity: 1; }
+    .map-selector {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.45rem;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
     }
-
-    .tag {
-      font-family: Arial, sans-serif;
-      font-size: 0.76rem;
-      padding: 0.3rem 0.62rem;
+    .map-btn {
+      padding: 0.45rem 0.85rem;
       border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--card);
-      color: var(--ink);
+      border: 1px solid rgba(245, 214, 123, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f6fa;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
+    }
+    .map-btn[aria-pressed="true"] {
+      background: #f5d67b;
+      color: #0e1d33;
+      border-color: #f5d67b;
+    }
+    .map-info {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+    .map-info h3 {
+      font-family: var(--serif);
+      color: #f5d67b;
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+    }
+    .map-info small {
+      display: block;
+      color: #cad5e6;
+      margin-bottom: 0.7rem;
       font-weight: 600;
     }
+    .map-info p { margin: 0 0 0.55rem; font-size: 0.91rem; color: #eef2f8; }
 
-    .tag-societe {
-      border-color: #0c1d33;
-      background: #eaf0f7;
+    /* Quotes Box */
+    .quote-spotlight {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #f8f4ed;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 1.25rem;
+      border-left: 6px solid var(--gold);
     }
-
-    .tag-combat {
-      border-color: var(--red);
-      background: var(--red-soft);
+    .quote-spotlight blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.2vw, 1.48rem);
+      font-style: italic;
+      margin: 0 0 0.75rem;
+      line-height: 1.45;
     }
-
-    .tag-lien {
-      border-color: var(--gold);
-      background: var(--gold-soft);
+    .quote-spot-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: #d6e0ed;
     }
-
-    .tag[aria-pressed="true"] {
-      background: #0c1d33;
-      color: #ffffff;
-      border-color: #0c1d33;
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
     }
-
-    body.high-contrast .tag[aria-pressed="true"] {
-      background: #000000;
-      color: #ffffff;
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
     }
-
-    .keyword-def {
-      margin-top: 0.6rem;
-      padding: 0.6rem 0.75rem;
-      background: var(--card);
+    .q-tile {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem;
-      min-height: 2.8rem;
+      border-radius: 14px;
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .q-badge {
+      align-self: flex-start;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .q-tile blockquote {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.98rem;
+    }
+    .q-tile small { color: var(--ink-muted); font-size: 0.8rem; }
+
+    /* Searchable Glossary */
+    .search-input {
+      padding: 0.6rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+    .kw-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1rem 0;
+    }
+    .kw-pill {
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .kw-pill:hover { transform: translateY(-2px); }
+    .kw-pill.societe { border-color: var(--slate); background: var(--slate-soft); }
+    .kw-pill.combat { border-color: var(--crimson); background: var(--crimson-soft); }
+    .kw-pill.lien { border-color: var(--gold); background: var(--gold-soft); }
+    .kw-pill[aria-pressed="true"] {
+      background: var(--navy);
+      color: #f5d67b;
+      border-color: var(--navy);
+    }
+    .kw-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 1.15rem 1.3rem;
+      box-shadow: var(--shadow);
+    }
+    .kw-card h4 { margin: 0 0 0.25rem; font-family: var(--serif); font-size: 1.25rem; }
+    .kw-card p { margin: 0; font-size: 0.93rem; }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.65rem;
+    }
+    .quiz-bar {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .quiz-bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transition: width 0.3s ease;
+    }
+    .quiz-q {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      margin: 0 0 1.1rem;
+    }
+    .quiz-opts {
+      display: grid;
+      gap: 0.6rem;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--navy); background: var(--surface); }
+    .quiz-opt.correct { background: #dff4e7; border-color: #1f7a44; color: #0e3d21; }
+    .quiz-opt.wrong { background: #fde6e8; border-color: #b5333f; color: #5c131a; }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-fb {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      font-size: 0.9rem;
+    }
+    .quiz-fb[hidden] { display: none; }
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1rem;
+      gap: 0.5rem;
+    }
+    .quiz-result { text-align: center; padding: 1rem 0; }
+    .quiz-score-big {
+      font-family: var(--serif);
+      font-size: 3rem;
+      color: var(--crimson);
+      font-weight: 700;
+      line-height: 1.1;
     }
 
-    /* Pied de page */
+    /* Extras: Book info + Editable choice + Rubric */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .panel-card h3 {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      margin: 0 0 0.75rem;
+    }
+    .fact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+    .fact-list li {
+      padding: 0.48rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .fact-list li:last-child { border-bottom: none; }
+    .choice-box {
+      width: 100%;
+      min-height: 118px;
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .rubric-box {
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .rubric-box summary {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rubric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .rubric-item label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; }
+    .rubric-item input { width: 18px; height: 18px; accent-color: var(--crimson); }
+    .rubric-total {
+      margin-top: 0.85rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--crimson);
+      text-align: right;
+    }
+
     footer {
+      background: #0b1628;
+      color: #d6e0ee;
       text-align: center;
-      color: #d8e1ed;
-      font-family: Arial, sans-serif;
-      font-size: 0.8rem;
-      margin-top: 1.5rem;
+      padding: 2.2rem 1.25rem;
+      font-size: 0.86rem;
+    }
+    footer strong { color: #f5d67b; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .dossier-layout,
+      .map-layout { grid-template-columns: 1fr; }
+      .profile-card { position: static; }
+      .objects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ba-stage,
+      .info-grid,
+      .cast-grid,
+      .quotes-grid,
+      .extras-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .objects-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding: 3.5rem 1rem 4.5rem; }
+      section.chapter { padding: 3rem 0; }
     }
 
-    /* Responsive mobile & tablette */
-    @media (max-width: 980px) {
-      .triptyque {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 0.75rem;
-      }
-      .portrait-grid {
-        grid-template-columns: 1fr;
-      }
-      .symbols-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    /* Respect des préférences d'animation réduite */
     @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-        scroll-behavior: auto !important;
-      }
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
     }
 
-    /* Version imprimable / export PDF */
     @media print {
-      body {
-        background: #ffffff;
-        color: #000000;
-        padding: 0;
-      }
-      .a11y-bar,
-      .skip-link,
-      .envelope-btn,
-      .toggle-all-btn,
-      .tap-hint {
-        display: none !important;
-      }
-      header,
-      header h1,
-      header p,
-      footer {
-        color: #000000;
-      }
-      .tagline {
-        color: #000000;
-        border-color: #000000;
-        background: transparent;
-      }
-      .triptyque {
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 0.6rem;
-      }
-      .volet {
-        box-shadow: none;
-        border: 1px solid #000000;
-      }
-      .flip-btn .back-text {
-        display: block;
-      }
-      .flip-btn {
-        background: #ffffff;
-        color: #000000;
-        border: 1px solid #000000;
-        text-align: left;
-        align-items: flex-start;
-      }
+      .progress-track, .topbar, #snow-canvas, .hero-actions, .toolbar, .quiz-card, .btn-primary, .btn-ghost, .decode-btn, .ctrl-btn { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .tl-body[hidden] { display: block !important; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#lapbook">Aller au contenu principal du lapbook</a>
+  <a class="skip-link" href="#main-content">Aller directement au contenu</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
 
-  <div class="wrapper">
-    <!-- Barre d'accessibilité -->
-    <nav class="a11y-bar" aria-label="Options d’accessibilité et navigation">
-      <div class="a11y-group">
-        <a class="nav-jump" href="#volet-gauche">Itinéraire</a>
-        <a class="nav-jump" href="#volet-centre">Portrait</a>
-        <a class="nav-jump" href="#volet-droit">Extraits &amp; mots-clés</a>
-      </div>
-      <div class="a11y-group">
-        <button type="button" class="a11y-btn" id="btn-font-down" aria-label="Réduire la taille du texte">A−</button>
-        <button type="button" class="a11y-btn" id="btn-font-up" aria-label="Agrandir la taille du texte">A+</button>
-        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">Contraste élevé</button>
-        <button type="button" class="a11y-btn" onclick="window.print()">Imprimer</button>
-      </div>
+  <!-- Barre de navigation collante -->
+  <header class="topbar">
+    <a class="brand" href="#accueil">
+      <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M5 6 C12 2, 16 14, 14 14 C12 14, 16 26, 23 22" fill="none" stroke="#e05664" stroke-width="3" stroke-linecap="round"/>
+        <path d="M5 14 C12 22, 16 6, 14 14 C12 22, 16 6, 23 14" fill="none" stroke="#f5d67b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M5 22 C12 26, 16 14, 14 14 C12 14, 16 2, 23 6" fill="none" stroke="#6da3cc" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>Sarah Cohen</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#portrait">Portrait</a>
+      <a href="#itineraire">Itinéraire</a>
+      <a href="#objets">Objets</a>
+      <a href="#carte">La tresse</a>
+      <a href="#citations">Citations</a>
+      <a href="#glossaire">Mots-clés</a>
+      <a href="#quiz">Quiz</a>
     </nav>
 
-    <header>
-      <h1>Lapbook : Sarah Cohen</h1>
-      <p><em>La Tresse</em>, de Laetitia Colombani</p>
-      <span class="tagline">Dire NON à l’injonction de perfection</span>
-    </header>
+    <div class="controls" aria-label="Confort de lecture">
+      <button type="button" class="ctrl-btn" id="btn-font-down" aria-label="Réduire la taille du texte">A−</button>
+      <button type="button" class="ctrl-btn" id="btn-font-up" aria-label="Agrandir la taille du texte">A+</button>
+      <button type="button" class="ctrl-btn" id="btn-theme" aria-pressed="false" aria-label="Activer le thème sombre">Sombre</button>
+      <button type="button" class="ctrl-btn" id="btn-contrast" aria-pressed="false">Contraste</button>
+    </div>
+  </header>
 
-    <main id="lapbook" class="triptyque">
-      <!-- VOLET GAUCHE -->
-      <section class="volet" id="volet-gauche" aria-labelledby="titre-gauche">
-        <h2 id="titre-gauche">Informations utiles</h2>
-        <p class="hint">Clique ou appuie sur Entrée pour ouvrir chaque étape de l’itinéraire de Sarah.</p>
+  <!-- Hero immersif -->
+  <section class="hero" id="accueil">
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <svg class="hero-skyline" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 170 L0 120 L55 120 L55 82 L95 82 L95 110 L130 110 L130 58 L168 42 L205 58 L205 115 L250 115 L250 72 L292 72 L292 108 L340 108 L340 35 L385 35 L385 95 L430 95 L430 68 L480 68 L480 122 L530 122 L530 54 L568 54 L568 92 L620 92 L620 26 L670 26 L670 102 L720 102 L720 70 L775 70 L775 115 L830 115 L830 48 L878 48 L878 96 L928 96 L928 65 L980 65 L980 120 L1035 120 L1035 78 L1085 78 L1085 112 L1140 112 L1140 88 L1200 88 L1200 170 Z" fill="#060d18"/>
+    </svg>
 
-        <details class="step" open>
-          <summary>1. Une vie minutée</summary>
-          <p>Avocate associée reconnue chez <strong>Johnson &amp; Lockwood</strong> à Montréal, Sarah est «&nbsp;en lutte contre le temps&nbsp;» entre son cabinet et ses trois enfants. Elle fait partie des femmes qui ont vaincu le plafond de verre.</p>
-        </details>
+    <div class="hero-inner">
+      <div class="eyebrow">Dossier numérique · <em>La Tresse</em>, Laetitia Colombani</div>
+      <h1>Sarah Cohen<br><span>dire NON à la perfection</span></h1>
+      <p class="hero-lead">À Montréal, une brillante avocate de presque quarante ans découvre qu’on ne gagne pas une guerre contre le cancer en cachant ses failles.</p>
 
-        <details class="step">
-          <summary>2. Le choc du diagnostic</summary>
-          <p>On lui découvre un cancer du sein (une tumeur comparée à une mandarine). Elle refuse de réduire son avenir à une statistique et décide de ne rien dire à personne, ni à ses enfants ni au cabinet.</p>
-        </details>
+      <div class="hero-badges">
+        <span class="hero-badge">Montréal, Canada</span>
+        <span class="hero-badge">Johnson &amp; Lockwood</span>
+        <span class="hero-badge">Cancer du sein</span>
+        <span class="hero-badge">Combat &amp; renaissance</span>
+      </div>
 
-        <details class="step">
-          <summary>3. La trahison d’Inès</summary>
-          <p>Sarah avait oublié que la mère de sa jeune collaboratrice Inès était malade. Quand le secret est révélé, la nouvelle se répand au cabinet «&nbsp;comme une étincelle sur de la poudre&nbsp;».</p>
-        </details>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#portrait">Explorer le dossier →</a>
+        <a class="btn-ghost" href="#quiz">Tester mes connaissances</a>
+      </div>
 
-        <details class="step">
-          <summary>4. La mise à l’écart</summary>
-          <p>On «&nbsp;oublie&nbsp;» de la convier aux réunions («&nbsp;On ne voulait pas te déranger&nbsp;») et on lui impose <strong>Gary Curst</strong> sur le dossier Bilgouvar : une «&nbsp;violence chic, une violence parfumée, une violence en costume trois-pièces&nbsp;».</p>
-        </details>
+      <div class="hero-stats" aria-label="Chiffres clés de l’histoire de Sarah">
+        <div class="stat-pill"><strong>3</strong><span>enfants : Hannah, Ethan &amp; Simon</span></div>
+        <div class="stat-pill"><strong>80 h</strong><span>de travail pour la perruque</span></div>
+        <div class="stat-pill"><strong>150 000</strong><span>cheveux assemblés environ</span></div>
+        <div class="stat-pill"><strong>3</strong><span>continents reliés en secret</span></div>
+      </div>
+    </div>
+  </section>
 
-        <details class="step">
-          <summary>5. Le tournant et la renaissance</summary>
-          <p>Grâce à la carte d’une femme rencontrée à l’hôpital («&nbsp;une Jedi, sans aucun doute&nbsp;»), Sarah se rend au salon de perruques, se fait raser la tête et choisit un modèle en cheveux indiens traités en Sicile (quatre-vingts heures de travail, environ cent cinquante mille cheveux). Elle décide de monter son propre cabinet et d’attaquer Johnson &amp; Lockwood pour discrimination.</p>
-        </details>
+  <!-- Séparateur tresse SVG -->
+  <svg class="braid-divider" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 16 C120 4, 240 42, 360 27 C480 12, 600 44, 720 27 C840 10, 960 44, 1080 27 C1140 18, 1180 22, 1200 24" fill="none" stroke="#b5333f" stroke-width="3.5" stroke-opacity="0.7"/>
+    <path d="M0 28 C120 46, 240 8, 360 27 C480 46, 600 10, 720 27 C840 44, 960 10, 1080 27 C1140 36, 1180 28, 1200 26" fill="none" stroke="#c19621" stroke-width="3.5" stroke-opacity="0.8"/>
+    <path d="M0 40 C120 20, 240 34, 360 27 C480 20, 600 34, 720 27 C840 20, 960 34, 1080 27 C1140 24, 1180 32, 1200 30" fill="none" stroke="#3f6a8c" stroke-width="3.5" stroke-opacity="0.7"/>
+  </svg>
 
-        <h3 class="sub-title">Raisons de mon choix</h3>
-        <div class="note-box">
-          <!-- Tu peux remplacer ce texte par ton ressenti personnel -->
-          <p style="margin:0;">J’ai choisi Sarah parce que son histoire montre une pression très actuelle : devoir rester forte et performante en permanence, même dans la maladie. Son évolution — accepter ses failles pour mener une vie plus vraie avec ses enfants — m’a particulièrement touché(e).</p>
-        </div>
-      </section>
-
-      <!-- VOLET CENTRE -->
-      <section class="volet volet-centre" id="volet-centre" aria-labelledby="titre-centre">
-        <h2 id="titre-centre">Portrait de Sarah</h2>
-
-        <figure class="portrait-frame">
-          <!-- Emplacement optionnel : pour afficher ta photo, place-la sous le nom "sarah.jpg" dans le même dossier GitHub et décommente la ligne <img> ci-dessous :
-          <img src="sarah.jpg" alt="Portrait illustré de Sarah Cohen à Montréal">
-          -->
-          <svg width="240" height="84" viewBox="0 0 240 84" role="img" aria-label="Symbole d’une tresse à trois brins reliant trois destins entre l’Inde, la Sicile et Montréal">
-            <path d="M12 24 C60 6, 90 66, 132 42 C168 22, 194 12, 228 32" fill="none" stroke="#a62639" stroke-width="5" stroke-linecap="round"/>
-            <path d="M12 42 C60 72, 96 14, 132 42 C168 70, 196 58, 228 42" fill="none" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
-            <path d="M12 60 C60 40, 96 48, 132 42 C168 36, 194 42, 228 52" fill="none" stroke="#0c1d33" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="14" cy="42" r="5" fill="#a62639"/>
-            <circle cx="120" cy="42" r="5" fill="#c9a227"/>
-            <circle cx="226" cy="42" r="5" fill="#0c1d33"/>
-          </svg>
-          <figcaption>Trois brins, trois destins : Inde → Sicile → Montréal</figcaption>
-        </figure>
-
-        <p class="hint">Active chaque carte (clic ou clavier) pour révéler le détail du portrait.</p>
-
-        <div class="portrait-grid">
-          <button type="button" class="flip-btn" aria-expanded="false">
-            <span class="front-label">Identité</span>
-            <span class="tap-hint">Afficher</span>
-            <span class="back-text"><strong>Sarah Cohen</strong> vit à Montréal (Canada). Elle est de religion juive.</span>
-          </button>
-
-          <button type="button" class="flip-btn" aria-expanded="false">
-            <span class="front-label">Famille</span>
-            <span class="tap-hint">Afficher</span>
-            <span class="back-text">Divorcée de ses deux maris, mère de 3 enfants : des jumeaux et sa fille <strong>Hannah</strong>.</span>
-          </button>
-
-          <button type="button" class="flip-btn" aria-expanded="false">
-            <span class="front-label">Métier</span>
-            <span class="tap-hint">Afficher</span>
-            <span class="back-text">Avocate associée chez <strong>Johnson &amp; Lockwood</strong>, respectée et redoutée dans le monde des affaires.</span>
-          </button>
-
-          <button type="button" class="flip-btn" aria-expanded="false">
-            <span class="front-label">Physique</span>
-            <span class="tap-hint">Afficher</span>
-            <span class="back-text">Tailleurs soignés et maquillage parfait ; puis teint pâle, yeux cernés, crâne rasé et perruque en cheveux humains.</span>
-          </button>
-
-          <button type="button" class="flip-btn" aria-expanded="false">
-            <span class="front-label">Caractère</span>
-            <span class="tap-hint">Afficher</span>
-            <span class="back-text">Déterminée, combative et exigeante, mais aussi une mère «&nbsp;bienveillante, tendre et attentionnée&nbsp;».</span>
-          </button>
-
-          <button type="button" class="flip-btn" aria-expanded="false">
-            <span class="front-label">Épreuve</span>
-            <span class="tap-hint">Afficher</span>
-            <span class="back-text">Un cancer du sein décrit comme «&nbsp;une maladie au long cours, une maladie vicieuse, pernicieuse&nbsp;», doublé d’une mise à l’écart au travail.</span>
-          </button>
+  <main id="main-content">
+    <!-- CHAPITRE 1 : Portrait, dossier à onglets & Avant/Après -->
+    <section class="chapter" id="portrait">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 01 · Portrait</span>
+          <h2>Qui est vraiment Sarah Cohen ?</h2>
+          <p>Change d’onglet pour explorer sa fiche complète, puis déplace le curseur pour comparer sa vie avant le diagnostic et après le salon.</p>
         </div>
 
-        <h3 class="sub-title">Ce qu’il faut retenir</h3>
-        <div class="note-box blue">
-          <p style="margin:0;">Sarah cesse de vivre dans le mensonge : elle choisit d’assumer «&nbsp;ses cicatrices, ses failles et ses blessures&nbsp;». Grâce au regard de sa fille (l’amazone) et à la perruque venue d’Inde et de Sicile, elle transforme l’épreuve en combat pour la dignité.</p>
-        </div>
+        <div class="dossier-layout reveal">
+          <aside class="profile-card" aria-label="Carte d’identité de Sarah Cohen">
+            <div class="profile-avatar">
+              <!-- Pour afficher ta propre image, place "sarah.jpg" dans le même dossier GitHub puis décommente la ligne ci-dessous : -->
+              <!-- <img src="sarah.jpg" alt="Portrait illustré de Sarah Cohen"> -->
+              SC
+            </div>
+            <h3>Sarah Cohen</h3>
+            <p class="profile-role">Avocate associée · Montréal</p>
+            <ul class="profile-meta">
+              <li><span>Âge</span><strong>Presque 40 ans</strong></li>
+              <li><span>Lieu</span><strong>Montréal, Canada</strong></li>
+              <li><span>Religion</span><strong>Juive</strong></li>
+              <li><span>Statut</span><strong>Divorcée (2 maris)</strong></li>
+              <li><span>Enfants</span><strong>Hannah, Ethan &amp; Simon</strong></li>
+              <li><span>Cabinet</span><strong>Johnson &amp; Lockwood</strong></li>
+            </ul>
+          </aside>
 
-        <h3 class="sub-title">Images &amp; symboles</h3>
-        <div class="symbols-grid">
-          <div class="symbol-card">
-            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-              <rect x="2" y="8" width="7" height="20" fill="#a62639"/>
-              <rect x="9" y="8" width="18" height="20" fill="#ffffff" stroke="#d5dce6"/>
-              <rect x="27" y="8" width="7" height="20" fill="#a62639"/>
-              <polygon points="18,12 20,17 24,17 21,20 22,23 18,21 14,23 15,20 12,17 16,17" fill="#a62639"/>
-            </svg>
-            Canada
+          <div class="tabs-box">
+            <div class="tablist" role="tablist" aria-label="Sections du portrait de Sarah">
+              <button type="button" class="tab-btn" role="tab" id="tab-identite" aria-selected="true" aria-controls="panel-identite">Identité &amp; famille</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-pro" aria-selected="false" aria-controls="panel-pro">Vie professionnelle</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-corps" aria-selected="false" aria-controls="panel-corps">Corps &amp; caractère</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-entourage" aria-selected="false" aria-controls="panel-entourage">Son entourage</button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-identite" aria-labelledby="tab-identite">
+              <div class="info-grid">
+                <div class="info-tile">
+                  <h4>Foyers &amp; ruptures</h4>
+                  <p>Sarah a été mariée deux fois (elle a particulièrement aimé son premier mari). Ses trois enfants — l’adolescente <strong>Hannah</strong> et les jumeaux <strong>Ethan et Simon</strong> — vivent avec elle entre les séjours chez leurs pères.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Une mère invisible au bureau</h4>
+                  <p>Par crainte que la maternité freine sa carrière, elle enlève les sièges bébé de sa voiture pour les cacher dans le coffre et ne parle jamais de ses enfants à ses collègues. C’est <strong>Ron</strong> qui assure les tâches ménagères et le quotidien.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Un petit mensonge protecteur</h4>
+                  <p>Lorsqu’elle doit être hospitalisée, elle envoie ses enfants chez leurs pères et prétend que les enfants ne sont pas admis à l’hôpital afin qu’ils ne la voient pas vulnérable.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Ses rêves</h4>
+                  <p>Guérir sans être réduite à sa maladie, voir ses enfants grandir, devenir adultes et parents, et ne plus jamais rater leurs anniversaires ni leurs kermesses.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-pro" aria-labelledby="tab-pro" hidden>
+              <div class="info-grid">
+                <div class="info-tile">
+                  <h4>Un sommet conquis</h4>
+                  <p>Chez <strong>Johnson &amp; Lockwood</strong>, l’alarme sonne à 5 h et la journée devient une lutte contre le temps. On la pressent comme la prochaine <em>Managing Partner</em> pour succéder à Johnson.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Le plafond de verre vaincu</h4>
+                  <p>Sarah connaît le droit sur le bout des doigts, jusqu’à la définition légale de la discrimination — sans imaginer qu’elle la subira un jour elle-même.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Un milieu impitoyable</h4>
+                  <p>Dans ce cabinet où des millions sont en jeu, « un avocat se doit d’être brillant, performant, offensif ». L’interne lui lâche une phrase glaciale : « Personne n’est irremplaçable chez Johnson &amp; Lockwood. »</p>
+                </div>
+                <div class="info-tile">
+                  <h4>La riposte finale</h4>
+                  <p>Après le salon, Sarah décide de monter son propre cabinet et d’engager une procédure publique contre Johnson &amp; Lockwood pour discrimination au nom des malades écartés du travail.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-corps" aria-labelledby="tab-corps" hidden>
+              <div class="info-grid">
+                <div class="info-tile">
+                  <h4>Son apparence avant</h4>
+                  <p>Tailleurs impeccables, maquillage parfait, élégance contrôlée : son image est une armure qui rassure les clients et cache les fatigues.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Les marques du traitement</h4>
+                  <p>Peau pâle, yeux cernés, mine blafarde, corps amaigri flottant dans un jogging trop grand « tel le drap d’un fantôme », puis la chute des cheveux — l’alopécie.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>Tempérament</h4>
+                  <p>Combative, déterminée, exigeante et orgueilleuse (elle refuse qu’on l’appelle « Madame » au tribunal : c’est « Maître »). En privé, une mère tendre et attentionnée.</p>
+                </div>
+                <div class="info-tile">
+                  <h4>L’injonction combattue</h4>
+                  <p>Être une femme invulnérable et toujours performante. Elle dit NON à cette perfection artificielle : « Sa vie d’avant était un mensonge, celle-ci sera la vraie. »</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-entourage" aria-labelledby="tab-entourage" hidden>
+              <div class="cast-grid">
+                <div class="cast-card ally">
+                  <h4>Hannah</h4>
+                  <small>Sa fille adolescente</small>
+                  <p>Sensible et altruiste, elle offre à Sarah le surnom décisif d’<strong>« amazone »</strong> après un exposé sur ces guerrières de l’Antiquité.</p>
+                </div>
+                <div class="cast-card ally">
+                  <h4>Ethan &amp; Simon</h4>
+                  <small>Ses jumeaux</small>
+                  <p>Ils se glissent dans son lit pendant qu’elle s’enferme en arrêt maladie. Ils deviennent le moteur de sa volonté de vivre.</p>
+                </div>
+                <div class="cast-card ally">
+                  <h4>La femme « Jedi »</h4>
+                  <small>Patiente rencontrée à l’hôpital</small>
+                  <p>Après un après-midi de confidences en salle de traitement, elle remet à Sarah la petite carte du salon de perruques.</p>
+                </div>
+                <div class="cast-card danger">
+                  <h4>Inès</h4>
+                  <small>Collaboratrice junior</small>
+                  <p>Brillante mais ambitieuse, elle croise Sarah à l’hôpital (sa propre mère est malade), rompt leur pacte et propage le secret.</p>
+                </div>
+                <div class="cast-card danger">
+                  <h4>Johnson</h4>
+                  <small>Associé dirigeant</small>
+                  <p>Faussement compatissant, il évoque un cousin guéri il y a vingt ans puis impose Gary Curst à Sarah sous prétexte « d’esprit d’équipe ».</p>
+                </div>
+                <div class="cast-card danger">
+                  <h4>Gary Curst</h4>
+                  <small>Associé rival</small>
+                  <p>Imposé sur le dossier crucial <em>Bilgouvar</em>. Il incarne la convoitise de ceux qui attendent une faiblesse pour prendre la place.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="symbol-card">
-            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-              <line x1="18" y1="6" x2="18" y2="29" stroke="#0c1d33" stroke-width="2.5"/>
-              <line x1="8" y1="12" x2="28" y2="12" stroke="#c9a227" stroke-width="2.5"/>
-              <path d="M5 20 L8 12 L11 20 Z" fill="#c9a227"/>
-              <path d="M25 20 L28 12 L31 20 Z" fill="#c9a227"/>
-              <line x1="12" y1="29" x2="24" y2="29" stroke="#0c1d33" stroke-width="3"/>
-            </svg>
-            Justice
+        </div>
+
+        <!-- Slider interactif Avant / Après -->
+        <div class="ba-shell reveal">
+          <div class="ba-top">
+            <h3>La métamorphose : glisse pour comparer</h3>
+            <div class="ba-quick">
+              <button type="button" class="chip-btn" data-ba="0">Avant (le masque)</button>
+              <button type="button" class="chip-btn active" data-ba="50">50 / 50</button>
+              <button type="button" class="chip-btn" data-ba="100">Après (la vraie vie)</button>
+            </div>
           </div>
-          <div class="symbol-card">
-            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-              <g stroke="#2c5f8a" stroke-width="2.2" stroke-linecap="round">
-                <line x1="18" y1="5" x2="18" y2="31"/>
-                <line x1="7" y1="11.5" x2="29" y2="24.5"/>
-                <line x1="29" y1="11.5" x2="7" y2="24.5"/>
+
+          <div class="ba-range-wrap">
+            <div class="ba-labels">
+              <span>Le masque de l’invulnérable</span>
+              <span>La femme vraie</span>
+            </div>
+            <input type="range" class="ba-range" id="ba-slider" min="0" max="100" value="50" aria-label="Curseur comparant Sarah avant et après son passage au salon">
+          </div>
+
+          <div class="ba-stage">
+            <article class="ba-card before" id="ba-before">
+              <h4>Avant : « une femme coupée en deux »</h4>
+              <ul>
+                <li>L’alarme sonne, course effrénée contre la montre.</li>
+                <li>Cache ses enfants (sièges bébé dans le coffre) et sa maladie (`RDV H`).</li>
+                <li>Veut rester « l’un des piliers » invincibles du cabinet.</li>
+                <li>Refuse de paraître fragile devant ses fils, sa fille et ses collègues.</li>
+                <li>Vit sous l’épée de Damoclès du secret et de la rumeur.</li>
+              </ul>
+            </article>
+            <article class="ba-card after" id="ba-after">
+              <h4>Après : « plus jamais de mensonge »</h4>
+              <ul>
+                <li>Se fait raser la tête et regarde la maladie en face comme une épreuve.</li>
+                <li>Assume « ses cicatrices, ses failles et ses blessures ».</li>
+                <li>Veut fonder son propre cabinet et dénoncer la discrimination.</li>
+                <li>Va chercher ses enfants à l’école, prévoit Floride et ski avec eux.</li>
+                <li>Se sent portée par le monde entier : « Elle est là pour longtemps encore. »</li>
+              </ul>
+            </article>
+          </div>
+          <div class="ba-meter" id="ba-meter">Équilibre : observe le basculement entre le contrôle absolu et la vérité.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 2 : Frise chronologique verticale -->
+    <section class="chapter alt" id="itineraire">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 02 · Itinéraire en 8 étapes</span>
+          <h2>De la chute au tribunal à la renaissance</h2>
+          <p>Clique sur chaque chapitre pour ouvrir l’extrait exact, voir la courbe de tension émotionnelle et révéler le décryptage littéraire.</p>
+        </div>
+
+        <div class="timeline reveal" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 3 : Le Cabinet des Objets (esprit lapbook !) -->
+    <section class="chapter" id="objets">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 03 · Cabinet des objets</span>
+          <h2>6 indices cachés dans l’histoire de Sarah</h2>
+          <p>Comme des volets à soulever dans un lapbook, chaque objet ci-dessous cache un symbole clé du roman. Clique pour l’ouvrir en grand.</p>
+        </div>
+
+        <div class="objects-grid reveal" id="objects-grid"></div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 4 : Carte interactive de la tresse -->
+    <section class="chapter alt" id="carte">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 04 · Destins liés</span>
+          <h2>Le fil invisible qui traverse trois continents</h2>
+          <p>Même si elles ne se rencontrent jamais, Smita, Giulia et Sarah tissent une même lutte. Sélectionne un point sur la carte.</p>
+        </div>
+
+        <div class="map-card reveal">
+          <div class="map-layout">
+            <svg class="map-svg" viewBox="0 0 680 340" role="img" aria-label="Trajet stylisé de la tresse reliant l’Inde à la Sicile puis à Montréal">
+              <defs>
+                <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5d67b" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#f5d67b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Silhouettes géographiques minimalistes stylisées -->
+              <path d="M55 95 C90 60, 175 62, 220 98 C235 125, 198 158, 170 170 C155 178, 145 202, 130 205 C115 190, 92 175, 72 150 C52 132, 42 115, 55 95 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+              <path d="M295 82 C345 68, 412 72, 448 98 C452 125, 428 152, 395 162 C368 175, 345 198, 330 202 C310 190, 290 155, 295 122 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+              <path d="M472 128 C518 118, 578 128, 616 158 C625 186, 598 225, 568 242 C548 258, 532 232, 512 204 C492 182, 466 156, 472 128 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+
+              <!-- Lignes courbes animées -->
+              <path class="route-dash" d="M556 188 C495 130, 425 125, 366 155" fill="none" stroke="#f5d67b" stroke-width="3.2"/>
+              <path class="route-dash" d="M366 155 C305 110, 228 100, 165 134" fill="none" stroke="#e05664" stroke-width="3.2"/>
+
+              <!-- Nœud Inde -->
+              <g class="map-node" id="node-inde" tabindex="0" role="button" aria-label="Découvrir Smita en Inde">
+                <circle class="outer" cx="556" cy="188" r="24" fill="url(#glowGold)" opacity="0.65"/>
+                <circle cx="556" cy="188" r="10" fill="#e05664" stroke="#ffffff" stroke-width="2.5"/>
+                <text x="556" y="218" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">1. Badlapur, Inde</text>
+                <text x="556" y="234" fill="#f5d67b" font-size="11" text-anchor="middle">Smita</text>
               </g>
-              <circle cx="18" cy="18" r="3.5" fill="#eaf0f7" stroke="#2c5f8a" stroke-width="1.5"/>
+
+              <!-- Nœud Sicile -->
+              <g class="map-node" id="node-sicile" tabindex="0" role="button" aria-label="Découvrir Giulia en Sicile">
+                <circle class="outer" cx="366" cy="155" r="24" fill="url(#glowGold)" opacity="0.65"/>
+                <circle cx="366" cy="155" r="10" fill="#f5d67b" stroke="#0e1d33" stroke-width="2.5"/>
+                <text x="366" y="185" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">2. Palerme, Sicile</text>
+                <text x="366" y="201" fill="#f5d67b" font-size="11" text-anchor="middle">Giulia</text>
+              </g>
+
+              <!-- Nœud Montréal -->
+              <g class="map-node" id="node-canada" tabindex="0" role="button" aria-label="Découvrir Sarah à Montréal">
+                <circle class="outer" cx="165" cy="134" r="26" fill="url(#glowGold)" opacity="0.9"/>
+                <circle cx="165" cy="134" r="11" fill="#6da3cc" stroke="#ffffff" stroke-width="2.5"/>
+                <text x="165" y="166" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">3. Montréal, Canada</text>
+                <text x="165" y="182" fill="#f5d67b" font-size="11" text-anchor="middle">Sarah</text>
+              </g>
+
+              <text x="340" y="308" fill="rgba(255,255,255,0.68)" font-size="11.5" text-anchor="middle">Représentation schématique : parcours des cheveux du temple indien jusqu’au salon montréalais</text>
             </svg>
-            Hiver
+
+            <div>
+              <div class="map-selector" role="group" aria-label="Choisir un lieu">
+                <button type="button" class="map-btn" data-place="inde" aria-pressed="false">1. Inde · Smita</button>
+                <button type="button" class="map-btn" data-place="sicile" aria-pressed="false">2. Sicile · Giulia</button>
+                <button type="button" class="map-btn" data-place="canada" aria-pressed="true">3. Canada · Sarah</button>
+              </div>
+              <div class="map-info" id="map-detail" aria-live="polite"></div>
+            </div>
           </div>
-          <div class="symbol-card">
-            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-              <ellipse cx="18" cy="16" rx="9" ry="11" fill="#eaf0f7" stroke="#c9a227" stroke-width="2.5"/>
-              <line x1="18" y1="27" x2="18" y2="32" stroke="#c9a227" stroke-width="2.5"/>
-              <line x1="12" y1="32" x2="24" y2="32" stroke="#c9a227" stroke-width="2.5"/>
-            </svg>
-            Miroir
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 5 : Citations -->
+    <section class="chapter" id="citations">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 05 · Extraits marquants</span>
+          <h2>Les phrases qui restent en tête</h2>
+          <p>Tire une citation au hasard, filtre par ambiance et copie-la directement pour tes fiches ou ton exposé.</p>
+        </div>
+
+        <div class="quote-spotlight reveal" aria-live="polite">
+          <blockquote id="spot-quote"></blockquote>
+          <div class="quote-spot-foot">
+            <span id="spot-meta"></span>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="ctrl-btn" id="btn-random-quote">🎲 Tirer une citation</button>
+              <button type="button" class="ctrl-btn" id="btn-copy-quote">Copier</button>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- VOLET DROIT -->
-      <section class="volet" id="volet-droit" aria-labelledby="titre-droit">
-        <h2 id="titre-droit">Extraits marquants</h2>
+        <div class="toolbar reveal" id="quote-filters" role="group" aria-label="Filtrer les citations par thème"></div>
+        <div class="quotes-grid reveal" id="quotes-grid"></div>
+      </div>
+    </section>
 
-        <button type="button" class="envelope-btn" id="btn-next-quote">
-          <span aria-hidden="true">✉️</span>
-          <span>Ouvrir l’enveloppe (extrait suivant)</span>
-        </button>
-
-        <div class="quote-card" aria-live="polite" aria-atomic="true">
-          <blockquote id="quote-text"></blockquote>
-          <div class="quote-meta" id="quote-meta"></div>
+    <!-- CHAPITRE 6 : Glossaire vivant -->
+    <section class="chapter alt" id="glossaire">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 06 · Mots-clés</span>
+          <h2>Le dictionnaire de Sarah</h2>
+          <p>Cherche un mot ou clique sur une étiquette pour lire son sens et son lien direct avec le roman.</p>
         </div>
 
-        <button type="button" class="toggle-all-btn" id="btn-toggle-quotes" aria-expanded="false" aria-controls="all-quotes">
-          Voir tous les extraits
-        </button>
-        <ul class="all-quotes-list" id="all-quotes" hidden></ul>
-
-        <h3 class="sub-title">L’injonction sociale combattue</h3>
-        <div class="note-box">
-          <p style="margin:0;"><strong>Attente de la société :</strong> rester une femme invulnérable et toujours performante, sans jamais montrer de faiblesse.</p>
-          <p style="margin:0.45rem 0 0;"><strong>Son refus :</strong> «&nbsp;Sa vie d’avant était un mensonge, celle-ci sera la vraie.&nbsp;»</p>
+        <div class="toolbar reveal">
+          <input type="search" class="search-input" id="kw-search" placeholder="Rechercher un mot-clé (ex. Amazone)…" aria-label="Rechercher un mot-clé">
+          <div id="kw-filters" style="display:flex; gap:0.4rem; flex-wrap:wrap;"></div>
         </div>
 
-        <h3 class="sub-title">Mots-clés pertinents</h3>
-        <p class="hint">Clique sur un mot-clé pour lire son lien avec le roman.</p>
-        <div class="tag-list" id="tag-list" role="group" aria-label="Mots-clés de Sarah Cohen"></div>
-        <div class="keyword-def" id="keyword-def" aria-live="polite">
-          Sélectionne un mot-clé pour afficher son explication.
-        </div>
-      </section>
-    </main>
+        <div class="kw-cloud reveal" id="kw-cloud" role="group" aria-label="Liste des mots-clés"></div>
+        <div class="kw-card reveal" id="kw-card" aria-live="polite"></div>
+      </div>
+    </section>
 
-    <footer>
-      Lapbook numérique — <em>La Tresse</em> de Laetitia Colombani — Séquence «&nbsp;Lire et suivre un personnage&nbsp;»
-    </footer>
+    <!-- CHAPITRE 7 : Quiz interactif -->
+    <section class="chapter" id="quiz">
+      <div class="container">
+        <div class="chapter-header reveal" style="text-align:center; margin-left:auto; margin-right:auto;">
+          <span class="chapter-num">Chapitre 07 · Défi rapide</span>
+          <h2>Connais-tu vraiment l’histoire de Sarah ?</h2>
+          <p>8 questions tirées directement du roman pour vérifier que tu maîtrises ton personnage avant de passer à l’oral.</p>
+        </div>
+
+        <div class="quiz-card reveal" id="quiz-card">
+          <div id="quiz-active">
+            <div class="quiz-head">
+              <span id="quiz-step">Question 1 / 8</span>
+              <span id="quiz-score">Score : 0</span>
+            </div>
+            <div class="quiz-bar"><div id="quiz-progress"></div></div>
+            <h3 class="quiz-q" id="quiz-question"></h3>
+            <div class="quiz-opts" id="quiz-options"></div>
+            <div class="quiz-fb" id="quiz-feedback" hidden></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn-primary" id="quiz-next" hidden>Question suivante →</button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <div class="quiz-score-big" id="quiz-final-score">0 / 8</div>
+            <h3 id="quiz-final-title" style="font-family:var(--serif); margin:0.4rem 0;"></h3>
+            <p id="quiz-final-msg" style="color:var(--ink-muted); max-width:520px; margin:0 auto 1.2rem;"></p>
+            <button type="button" class="btn-primary" id="quiz-restart">Rejouer le quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 8 : Autour du roman, choix perso & auto-évaluation -->
+    <section class="chapter alt" id="bonus">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">Chapitre 08 · Pour aller plus loin</span>
+          <h2>Autour du roman &amp; ton avis personnel</h2>
+          <p>Des repères clés sur l’œuvre de Laetitia Colombani, un espace modifiable pour tes raisons de choix, et la grille sur 20 pour vérifier ton lapbook.</p>
+        </div>
+
+        <div class="extras-grid reveal">
+          <div class="panel-card">
+            <h3>Repères sur <em>La Tresse</em></h3>
+            <ul class="fact-list">
+              <li><strong>Autrice :</strong> Laetitia Colombani, née en 1976 à Bordeaux (romancière, réalisatrice, scénariste et comédienne).</li>
+              <li><strong>Publication :</strong> 10 mai 2017 aux éditions Grasset (224 pages, grand format), suivi de la parution au Livre de poche en 2018.</li>
+              <li><strong>Succès mondial :</strong> vendu à plus de deux millions d’exemplaires dans le monde, traduit en quarante langues et couronné d’une vingtaine de prix littéraires.</li>
+              <li><strong>Autres adaptations :</strong> un album jeunesse centré sur Smita (<em>La Tresse ou le Voyage de Lalita</em>, Grasset, 2018) et une bande dessinée (éditions Soleil, 2022, 128 pages, Lylian et Algésiras).</li>
+              <li><strong>Film :</strong> réalisé par Laetitia Colombani (scénario avec Sarah Kaminsky, musique de Ludovico Einaudi), sorti le 29 novembre 2023 (120 min), avec <strong>Kim Raver</strong> dans le rôle de Sarah.</li>
+            </ul>
+          </div>
+
+          <div class="panel-card">
+            <h3>Raisons de mon choix &amp; à retenir</h3>
+            <label for="choice-editor" style="display:block; font-size:0.84rem; font-weight:700; color:var(--crimson); margin-bottom:0.4rem;">Modifiable (sauvegardé sur cet appareil) :</label>
+            <textarea class="choice-box" id="choice-editor"></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.55rem; flex-wrap:wrap;">
+              <span id="choice-saved" style="font-size:0.78rem; color:var(--ink-muted);">Prêt à personnaliser</span>
+              <button type="button" class="chip-btn" id="btn-reset-choice">Texte par défaut</button>
+            </div>
+            <p style="margin:1rem 0 0; font-size:0.89rem; padding:0.75rem; background:var(--slate-soft); border-radius:10px;">
+              <strong>Ce qu’il faut retenir :</strong> Sarah prouve qu’une femme n’est pas réduite à sa maladie ni à sa productivité. En acceptant ses failles et la solidarité invisible d’une perruque venue de loin, elle transforme la douleur en combat pour la dignité.
+            </p>
+          </div>
+        </div>
+
+        <details class="rubric-box reveal">
+          <summary>Grille d’auto-évaluation du Lapbook (20 points)</summary>
+          <p style="margin:0.5rem 0 0.75rem; font-size:0.86rem; color:var(--ink-muted);">Coche les critères déjà réussis sur ton projet (papier ou numérique) :</p>
+          <div id="rubric-list"></div>
+          <div class="rubric-total" id="rubric-total">Total coché : 20 / 20</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0 0 0.3rem;"><strong>Sarah Cohen — Dossier numérique interactif</strong></p>
+    <p style="margin:0;"><em>La Tresse</em>, Laetitia Colombani · Séquence « Lire et suivre un personnage : itinéraires romanesques »</p>
+  </footer>
+
+  <!-- Modale pour le Cabinet des Objets -->
+  <div class="modal-backdrop" id="object-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fermer la fenêtre">×</button>
+      <span class="modal-badge" id="modal-badge"></span>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body" style="font-size:0.95rem;"></div>
+      <div class="tl-quote" id="modal-quote"></div>
+      <div id="modal-extra"></div>
+    </div>
   </div>
 
   <script>
     (function () {
-      const quotes = [
-        {
-          text: "« La bombe est lâchée. Elle vient d’exploser là dans le cabinet de ce médecin un peu gauche qui ne sait pas comment annoncer la nouvelle. »",
-          meta: "Extrait 1 / 6 — L’annonce brutale du cancer"
-        },
-        {
-          text: "« C’est une violence chic, une violence parfumée, une violence en costume trois-pièces. »",
-          meta: "Extrait 2 / 6 — La mise à l’écart au cabinet"
-        },
-        {
-          text: "« Tu es une amazone, maman. »",
-          meta: "Extrait 3 / 6 — Les mots de sa fille Hannah"
-        },
-        {
-          text: "« L’image que vous renvoie le miroir doit être votre alliée, non votre ennemie. »",
-          meta: "Extrait 4 / 6 — Conseil de la femme rencontrée à l’hôpital (p. 227)"
-        },
-        {
-          text: "« Elle se dit alors que l’univers travaille de concert à sa guérison. »",
-          meta: "Extrait 5 / 6 — En sortant du salon de perruques (p. 234–235)"
-        },
-        {
-          text: "« Celui qui sauve une vie sauve le monde entier. »",
-          meta: "Extrait 6 / 6 — Phrase du Talmud à laquelle elle songe (p. 235)"
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- 1. Barre de progression ---------- */
+      const progressBar = document.getElementById("progress-bar");
+      window.addEventListener("scroll", function () {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
+
+      /* ---------- 2. Neige hivernale (Canvas léger) ---------- */
+      const canvas = document.getElementById("snow-canvas");
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0;
+        const flakes = [];
+        function resize() {
+          w = canvas.width = canvas.offsetWidth;
+          h = canvas.height = canvas.offsetHeight;
         }
-      ];
-
-      const keywords = [
-        { label: "Injonction sociale", cat: "tag-societe", def: "Norme ou attente implicite de la société qui pousse à adopter certains choix pour être accepté." },
-        { label: "Plafond de verre", cat: "tag-societe", def: "Barrière invisible limitant l’accès des femmes aux plus hauts postes ; Sarah l’avait brisé au cabinet." },
-        { label: "Discrimination", cat: "tag-societe", def: "Mise à l’écart subie par Sarah à cause de sa maladie, contre laquelle elle décide d’agir en justice." },
-        { label: "Trahison", cat: "tag-societe", def: "Inès rompt son pacte de silence et révèle le secret de Sarah dans tout le cabinet." },
-        { label: "Cancer du sein", cat: "tag-combat", def: "Élément perturbateur du récit, déclenchant la chute professionnelle puis la renaissance de Sarah." },
-        { label: "Secret", cat: "tag-combat", def: "Silence choisi au début pour protéger ses enfants et son statut au bureau." },
-        { label: "Alopécie", cat: "tag-combat", def: "Perte de cheveux présentée par l’autrice comme « l’incarnation de la maladie »." },
-        { label: "Amazone", cat: "tag-combat", def: "Image de guerrière utilisée par Hannah pour saluer la force et le courage de sa mère." },
-        { label: "Tresse", cat: "tag-lien", def: "Technique utilisée pour fixer les cheveux humains sur la perruque, et symbole du lien entre les trois femmes." },
-        { label: "Solidarité", cat: "tag-lien", def: "Aide discrète de la patiente « Jedi », des ouvrières siciliennes et de la donneuse indienne." },
-        { label: "Acceptation", cat: "tag-lien", def: "Au salon, Sarah regarde enfin la maladie en face et cesse de la nier." },
-        { label: "Renaissance", cat: "tag-lien", def: "Nouveau départ plus vrai : son propre cabinet et du temps retrouvé avec ses enfants." }
-      ];
-
-      // Citations (enveloppe interactive)
-      let quoteIndex = 0;
-      const quoteText = document.getElementById("quote-text");
-      const quoteMeta = document.getElementById("quote-meta");
-      const allQuotesList = document.getElementById("all-quotes");
-      const btnToggleQuotes = document.getElementById("btn-toggle-quotes");
-
-      function renderQuote() {
-        quoteText.textContent = quotes[quoteIndex].text;
-        quoteMeta.textContent = quotes[quoteIndex].meta;
+        resize();
+        window.addEventListener("resize", resize);
+        for (let i = 0; i < 42; i++) {
+          flakes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.2 + Math.random() * 2.5,
+            s: 0.35 + Math.random() * 0.7,
+            d: Math.random() * Math.PI * 2
+          });
+        }
+        function drawSnow() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(255,255,255,0.65)";
+          flakes.forEach(function (f) {
+            f.y += f.s;
+            f.d += 0.01;
+            f.x += Math.sin(f.d) * 0.35;
+            if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+            if (f.x > w + 6) f.x = -6;
+            if (f.x < -6) f.x = w + 6;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
       }
 
-      document.getElementById("btn-next-quote").addEventListener("click", function () {
-        quoteIndex = (quoteIndex + 1) % quotes.length;
-        renderQuote();
-      });
-
-      quotes.forEach(function (q) {
-        const li = document.createElement("li");
-        li.textContent = q.text + " (" + q.meta.replace(/^Extrait \d+ \/ \d+ — /, "") + ")";
-        allQuotesList.appendChild(li);
-      });
-
-      btnToggleQuotes.addEventListener("click", function () {
-        const expanded = btnToggleQuotes.getAttribute("aria-expanded") === "true";
-        btnToggleQuotes.setAttribute("aria-expanded", String(!expanded));
-        allQuotesList.hidden = expanded;
-        btnToggleQuotes.textContent = expanded ? "Voir tous les extraits" : "Masquer la liste";
-      });
-
-      renderQuote();
-
-      // Cartes du portrait (clic + clavier)
-      document.querySelectorAll(".flip-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const isOpen = btn.getAttribute("aria-expanded") === "true";
-          btn.setAttribute("aria-expanded", String(!isOpen));
-        });
-      });
-
-      // Mots-clés cliquables
-      const tagList = document.getElementById("tag-list");
-      const keywordDef = document.getElementById("keyword-def");
-
-      keywords.forEach(function (kw) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tag " + kw.cat;
-        btn.textContent = kw.label;
-        btn.setAttribute("aria-pressed", "false");
-
-        btn.addEventListener("click", function () {
-          tagList.querySelectorAll(".tag").forEach(function (el) {
-            el.setAttribute("aria-pressed", "false");
-          });
-          btn.setAttribute("aria-pressed", "true");
-          keywordDef.textContent = kw.label + " : " + kw.def;
-        });
-
-        tagList.appendChild(btn);
-      });
-
-      // Contrôles d'accessibilité (taille de texte + contraste)
+      /* ---------- 3. Contrôles confort (thème, contraste, taille) ---------- */
       let scale = 1;
       document.getElementById("btn-font-up").addEventListener("click", function () {
-        scale = Math.min(1.3, +(scale + 0.1).toFixed(2));
+        scale = Math.min(1.25, +(scale + 0.08).toFixed(2));
         document.documentElement.style.setProperty("--font-scale", String(scale));
       });
       document.getElementById("btn-font-down").addEventListener("click", function () {
-        scale = Math.max(0.85, +(scale - 0.1).toFixed(2));
+        scale = Math.max(0.86, +(scale - 0.08).toFixed(2));
         document.documentElement.style.setProperty("--font-scale", String(scale));
       });
 
+      const themeBtn = document.getElementById("btn-theme");
       const contrastBtn = document.getElementById("btn-contrast");
-      contrastBtn.addEventListener("click", function () {
-        const active = document.body.classList.toggle("high-contrast");
-        contrastBtn.setAttribute("aria-pressed", String(active));
+      themeBtn.addEventListener("click", function () {
+        document.body.classList.remove("theme-contrast");
+        contrastBtn.setAttribute("aria-pressed", "false");
+        const dark = document.body.classList.toggle("theme-dark");
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.textContent = dark ? "Clair" : "Sombre";
       });
+      contrastBtn.addEventListener("click", function () {
+        document.body.classList.remove("theme-dark");
+        themeBtn.setAttribute("aria-pressed", "false");
+        themeBtn.textContent = "Sombre";
+        const hc = document.body.classList.toggle("theme-contrast");
+        contrastBtn.setAttribute("aria-pressed", String(hc));
+      });
+
+      /* ---------- 4. Scroll reveal ---------- */
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+      }
+
+      /* ---------- 5. Onglets du portrait ---------- */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabBtns.forEach(function (b) {
+            b.setAttribute("aria-selected", "false");
+            document.getElementById(b.getAttribute("aria-controls")).hidden = true;
+          });
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById(btn.getAttribute("aria-controls")).hidden = false;
+        });
+      });
+
+      /* ---------- 6. Slider Avant / Après ---------- */
+      const baSlider = document.getElementById("ba-slider");
+      const baBefore = document.getElementById("ba-before");
+      const baAfter = document.getElementById("ba-after");
+      const baMeter = document.getElementById("ba-meter");
+      const baQuickBtns = document.querySelectorAll("[data-ba]");
+
+      function updateBA(val) {
+        const v = Number(val);
+        baSlider.value = String(v);
+        baBefore.style.opacity = String((0.35 + (1 - v / 100) * 0.65).toFixed(2));
+        baAfter.style.opacity = String((0.35 + (v / 100) * 0.65).toFixed(2));
+        baBefore.style.borderColor = v < 40 ? "var(--slate)" : "var(--border)";
+        baAfter.style.borderColor = v > 60 ? "var(--gold)" : "var(--border)";
+        if (v < 30) {
+          baMeter.textContent = "Avant : contrôle maximal (" + (100 - v) + " % masque) — Sarah cache tout pour ne pas perdre sa place.";
+        } else if (v > 70) {
+          baMeter.textContent = "Après : authenticité (" + v + " % vraie vie) — Sarah assume ses failles et choisit ses enfants.";
+        } else {
+          baMeter.textContent = "Point de bascule (" + v + " %) — entre la femme invulnérable d’avant et la femme vraie d’après.";
+        }
+        baQuickBtns.forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-ba")) === v);
+        });
+      }
+      baSlider.addEventListener("input", function () { updateBA(baSlider.value); });
+      baQuickBtns.forEach(function (b) {
+        b.addEventListener("click", function () { updateBA(b.getAttribute("data-ba")); });
+      });
+      updateBA(50);
+
+      /* ---------- 7. Frise chronologique (8 étapes) ---------- */
+      const timelineData = [
+        {
+          step: "Étape 1 · Situation initiale",
+          title: "La course contre le temps",
+          text: "À presque quarante ans, Sarah Cohen est une figure de réussite chez Johnson & Lockwood. Elle se lève à l’aube, cache les sièges bébé dans son coffre et mène une vie chronométrée. Au cabinet, on la pressent déjà comme la prochaine Managing Partner.",
+          quote: "« L’alarme sonne et le compte à rebours commence. Sarah est en lutte contre le temps, de l’instant où elle se lève à celui où elle se couche. »",
+          tension: 30,
+          device: "Champ lexical de la vitesse et de la guerre (« alarme », « compte à rebours », « lutte ») : le quotidien de Sarah est déjà un champ de bataille avant même la maladie."
+        },
+        {
+          step: "Étape 2 · Premier signal",
+          title: "La chute au tribunal",
+          text: "En pleine plaidoirie, Sarah s’effondre et perd connaissance. On l’emmène à l’hôpital. Elle refuse qu’on la réduise au mot « Madame » (elle exige « Maître ») et encaisse la phrase mécanique de l’interne : « Personne n’est irremplaçable chez Johnson & Lockwood. »",
+          quote: "« Elle déteste qu’on lui donne du Madame, le mot claque sur... »",
+          tension: 58,
+          device: "Opposition entre les titres (« Maître » / « Madame ») et ironie tragique : elle croit encore dominer la situation alors que son corps vient de tirer la sonnette d’alarme."
+        },
+        {
+          step: "Étape 3 · Élément perturbateur (p. 86–91)",
+          title: "La bombe du diagnostic",
+          text: "Le médecin lui annonce un cancer du sein : une tumeur de la taille d’une mandarine. Sarah refuse d’entendre ses statistiques de survie, cache la vérité à ses collègues grâce à des pulls d’hiver et à un code dans son agenda (RDV H), et éloigne ses enfants de l’hôpital.",
+          quote: "« La bombe est lâchée. Elle vient d’exploser là dans le cabinet de ce médecin un peu gauche qui ne sait pas comment annoncer la nouvelle. »",
+          tension: 82,
+          device: "Métaphore explosive (« La bombe »), antithèse (« énorme et dérisoire à la fois »), personnification (« la maladie l’a prise en traître ») et phrases courtes finales (« Elle ne va rien dire. A personne. ») qui montrent sa détermination."
+        },
+        {
+          step: "Étape 4 · Le secret brisé (p. 112–143)",
+          title: "La trahison d’Inès",
+          text: "Sarah avait oublié un détail capital : la mère d’Inès est malade. Sa collaboratrice la croise à l’hôpital. Malgré un pacte tacite autour du dossier Bilgouvar, Inès parle. La nouvelle traverse tout l’immeuble jusqu’à Johnson.",
+          quote: "« La nouvelle s’est répandue dans le cabinet comme une étincelle sur de la poudre […] jusqu’à parvenir au dernier étage, tout en haut de la hiérarchie, auprès de Johnson. »",
+          tension: 88,
+          device: "Comparaison (« comme une étincelle sur de la poudre ») et gradation spatiale (couloirs → bureaux → réunions → cafétéria → dernier étage) : la rumeur devient incontrôlable."
+        },
+        {
+          step: "Étape 5 · La chute (p. 167–175)",
+          title: "La « violence chic »",
+          text: "Plus personne ne l’invite aux réunions (« On ne voulait pas te déranger »). Johnson lui impose Gary Curst sur l’affaire Bilgouvar sous prétexte de travail d’équipe. Sarah qui a vaincu le plafond de verre se retrouve mise au placard sans un cri.",
+          quote: "« C’est une violence chic, une violence parfumée, une violence en costume trois-pièces. »",
+          tension: 95,
+          device: "Anaphore (« une violence… ») mêlée à l’oxymore (« violence chic / parfumée ») : l’autrice dénonce une exclusion sociale polie et presque invisible."
+        },
+        {
+          step: "Étape 6 · L’isolement & le sursaut (p. 196–206)",
+          title: "L’Amazone et le bonnet de super-héros",
+          text: "En arrêt maladie pour la première fois de sa vie, Sarah reste trois jours au lit. La société abandonne les faibles comme de vieux éléphants. Pourtant, le souvenir d’une phrase de sa fille Hannah lui redonne courage : elle enfile un bonnet d’enfant à l’effigie d’un super-héros et sort.",
+          quote: "« Tu es une amazone, maman. »",
+          tension: 76,
+          device: "Champ lexical de la mort (« mort solitaire », « condamnée », « fantôme ») opposé au mythe guerrier de l’Amazone (du grec a-mazos, « privé de mamelle »), symbole du combat contre le cancer du sein."
+        },
+        {
+          step: "Étape 7 · Le pèlerinage (p. 226–231)",
+          title: "La neige de février et les 3 boîtes",
+          text: "Dans la poche de son manteau, Sarah serre la carte du salon donnée par la patiente « Jedi ». Elle marche dans le froid polaire qui rend son bonnet invisible. Au salon, elle écarte deux perruques artificielles avant de découvrir un modèle en cheveux indiens traités en Sicile.",
+          quote: "« C’est comme un pèlerinage, un trajet qu’elle doit faire à pied, tel un rite de passage. Aller là-bas, cela veut dire beaucoup, cela signifie : accepter, enfin, la maladie. »",
+          tension: 60,
+          phase: "phase-up",
+          device: "Métaphores initiatiques (« pèlerinage », « rite de passage ») : la marche dans la neige symbolise l’acceptation progressive de la réalité."
+        },
+        {
+          step: "Étape 8 · Renaissance (p. 232–235)",
+          title: "La vraie Sarah",
+          text: "Elle demande qu’on lui rase la tête sur-le-champ, ajuste la perruque en cheveux humains et retrouve dans le miroir une femme nouvelle. Elle décide de monter son propre cabinet, d’attaquer Johnson & Lockwood et d’aller chercher ses enfants à l’école dès aujourd’hui.",
+          quote: "« Elle se dit alors que l’univers travaille de concert à sa guérison. […] Elle est là pour longtemps encore. À cette pensée, elle sourit. »",
+          tension: 25,
+          phase: "phase-up",
+          device: "Répétition positive (« Elle est là ») et citation du Talmud (« Celui qui sauve une vie sauve le monde entier ») : le roman s’achève sur l’espoir et la solidarité humaine."
+        }
+      ];
+
+      const tlRoot = document.getElementById("timeline-list");
+      timelineData.forEach(function (item, idx) {
+        const art = document.createElement("article");
+        art.className = "tl-item " + (item.phase || "") + (idx === 0 ? " open" : "");
+
+        const dot = document.createElement("span");
+        dot.className = "tl-dot";
+        dot.setAttribute("aria-hidden", "true");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tl-trigger";
+        btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+        btn.innerHTML = '<span><span class="tl-meta">' + item.step + '</span><span class="tl-title">' + item.title + '</span></span><span class="tl-plus" aria-hidden="true">' + (idx === 0 ? "−" : "+") + '</span>';
+
+        const body = document.createElement("div");
+        body.className = "tl-body";
+        body.hidden = idx !== 0;
+
+        const p = document.createElement("p");
+        p.textContent = item.text;
+
+        const q = document.createElement("div");
+        q.className = "tl-quote";
+        q.textContent = item.quote;
+
+        const tRow = document.createElement("div");
+        tRow.className = "tension-row";
+        tRow.innerHTML = '<span>Tension :</span><div class="tension-track"><div class="tension-fill" style="width:' + item.tension + '%"></div></div><span>' + item.tension + ' %</span>';
+
+        const decBtn = document.createElement("button");
+        decBtn.type = "button";
+        decBtn.className = "decode-btn";
+        decBtn.setAttribute("aria-expanded", "false");
+        decBtn.textContent = "Décryptage littéraire";
+
+        const decNote = document.createElement("div");
+        decNote.className = "decode-note";
+        decNote.hidden = true;
+        decNote.textContent = item.device;
+
+        decBtn.addEventListener("click", function () {
+          const open = decBtn.getAttribute("aria-expanded") === "true";
+          decBtn.setAttribute("aria-expanded", String(!open));
+          decNote.hidden = open;
+        });
+
+        btn.addEventListener("click", function () {
+          const open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!open));
+          body.hidden = open;
+          art.classList.toggle("open", !open);
+          btn.querySelector(".tl-plus").textContent = open ? "+" : "−";
+        });
+
+        body.appendChild(p);
+        body.appendChild(q);
+        body.appendChild(tRow);
+        body.appendChild(decBtn);
+        body.appendChild(decNote);
+        art.appendChild(dot);
+        art.appendChild(btn);
+        art.appendChild(body);
+        tlRoot.appendChild(art);
+      });
+
+      /* ---------- 8. Cabinet des objets & Modale ---------- */
+      const wigBoxes = [
+        {
+          label: "Boîte 1 · Japon",
+          detail: "Perruque auburn synthétique fabriquée au Japon. La vendeuse la secoue tête en bas pour lui redonner forme. Sarah n’est pas convaincue : « elle ne se reconnaît pas sous cet amas de cheveux épais, […] elle paraît déguisée. »"
+        },
+        {
+          label: "Boîte 2 · « Grand Confort »",
+          detail: "Modèle artificiel de haute qualité. Sarah reste songeuse devant le miroir : la perruque n’a rien à se reprocher, « si ce n’est qu’elle fait perruque. Non, impossible, mieux vaut encore un foulard ou un bonnet. »"
+        },
+        {
+          label: "Boîte 3 · Cheveux humains",
+          detail: "Modèle rare et coûteux, de la même couleur que les cheveux de Sarah : longs, soyeux, infiniment doux. Cheveux indiens traités, décolorés et teints en Sicile, fixés cheveu par cheveu selon la technique de la tresse. Quatre-vingts heures de travail pour environ cent cinquante mille cheveux."
+        }
+      ];
+
+      const objectsData = [
+        {
+          id: "agenda",
+          kicker: "Le secret",
+          title: "L’agenda codé (RDV H)",
+          preview: "Un système de sigles pour dissimuler l’hôpital.",
+          badge: "Stratégie de dissimulation",
+          body: "Sarah met en place un véritable code dans son agenda professionnel : « RDV H » désigne les séances à l’hôpital. Avec l’hiver pour allié (pulls, chemises et manteaux), elle espère maintenir l’illusion d’une disponibilité parfaite.",
+          quote: "« Sarah prend soin de ne pas porter de décolleté, se maquille un peu plus qu’avant, et le tour est joué. »",
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b5333f" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="4" y1="10" x2="20" y2="10"/><text x="12" y="17" text-anchor="middle" font-size="6.5" fill="#0e1d33" stroke="none" font-weight="bold">RDV H</text></svg>'
+        },
+        {
+          id: "mandarine",
+          kicker: "La maladie",
+          title: "La mandarine",
+          preview: "L’image concrète utilisée pour nommer la tumeur.",
+          badge: "Métaphore centrale",
+          body: "Dans le cabinet du médecin, la grosseur de la tumeur est ramenée à un fruit ordinaire : une mandarine. Sarah emploie ce surnom jusqu’au chapitre du salon (« lutter contre la mandarine ») pour regarder l’ennemi en face.",
+          quote: "« Une mandarine, c’est énorme et dérisoire à la fois, la maladie l’a prise en traître. »",
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.5" fill="#e67e22" stroke="#b55400" stroke-width="1.5"/><path d="M12 5.5 C12 3.5, 14 2.5, 15.5 3" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/><ellipse cx="15" cy="6.2" rx="2.8" ry="1.4" fill="#4caf50"/></svg>'
+        },
+        {
+          id: "epee",
+          kicker: "La menace",
+          title: "L’épée de Damoclès",
+          preview: "Une image antique qui résume l’angoisse de rechute.",
+          badge: "Référence culturelle",
+          body: "Symbole d’un danger permanent suspendu au-dessus de la tête, l’expression illustre parfaitement un cancer « susceptible de partir et de revenir » : même quand tout semble aller mieux, la crainte ne disparaît jamais complètement.",
+          quote: "« Une maladie au long cours, une maladie vicieuse, pernicieuse, qui vous attaque, vous affaiblit… »",
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1d33" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="19"/><line x1="8" y1="7" x2="16" y2="7" stroke="#c19621" stroke-width="2.4"/><polygon points="12,21 9.5,17 14.5,17" fill="#b5333f" stroke="none"/></svg>'
+        },
+        {
+          id: "bonnet",
+          kicker: "L’audace",
+          title: "Le bonnet de super-héros",
+          preview: "Emprunté aux affaires de ses enfants pour oser sortir.",
+          badge: "Fragilité & courage",
+          body: "En février, sous un froid polaire, Sarah attrape le bonnet d’enfant à l’effigie d’un super-héros. Sur la route, une écolière portant le même bonnet lui adresse un regard complice et amusé : premier sourire discret vers le monde extérieur.",
+          quote: "« Grâce à lui, son bonnet se fond dans la foule des badauds, coiffés comme elle pour affronter le froid. »",
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 17 C5 10, 19 10, 19 17 Z" fill="#3f6a8c" stroke="#0e1d33" stroke-width="1.6"/><rect x="4" y="16" width="16" height="3.5" rx="1.5" fill="#b5333f"/><circle cx="12" cy="8.5" r="2" fill="#c19621"/></svg>'
+        },
+        {
+          id: "carte",
+          kicker: "La transmission",
+          title: "La petite carte du salon",
+          preview: "Remise par une autre patiente lors d’une chimio.",
+          badge: "Solidarité « Jedi »",
+          body: "Sarah garde cette carte dans la poche de son manteau pendant des semaines avant d’oser y aller. Celle qui la lui a offerte — une patiente expérimentée qu’elle classe parmi les « Jedi » sur les forums — lui a transmis un conseil vital sur l’estime de soi.",
+          quote: "« L’image que vous renvoie le miroir doit être votre alliée, non votre ennemie. »",
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" fill="#fbf3d9" stroke="#c19621" stroke-width="1.8"/><line x1="6" y1="10.5" x2="14" y2="10.5" stroke="#0e1d33" stroke-width="1.5"/><line x1="6" y1="14" x2="18" y2="14" stroke="#b5333f" stroke-width="1.2"/></svg>'
+        },
+        {
+          id: "boites",
+          kicker: "Le tournant",
+          title: "Les 3 boîtes à chapeaux",
+          preview: "Compare les trois perruques essayées au salon (p. 229–230).",
+          badge: "Scène clé du salon",
+          body: "Clique sur chaque boîte ci-dessous pour revivre le moment où Sarah essaie successivement les modèles jusqu’à se reconnaître dans le miroir.",
+          quote: "« De la belle ouvrage, comme on dit dans le métier, ajoute la femme avec fierté. »",
+          hasWigs: true,
+          svg: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" fill="#fbecef" stroke="#b5333f" stroke-width="1.7"/><rect x="3" y="7" width="18" height="4" rx="1" fill="#c19621"/><line x1="12" y1="7" x2="12" y2="20" stroke="#c19621" stroke-width="1.5"/></svg>'
+        }
+      ];
+
+      const objectsGrid = document.getElementById("objects-grid");
+      const modal = document.getElementById("object-modal");
+      const modalClose = document.getElementById("modal-close");
+      const modalBadge = document.getElementById("modal-badge");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+      const modalQuote = document.getElementById("modal-quote");
+      const modalExtra = document.getElementById("modal-extra");
+      let lastFocus = null;
+
+      function openObjectModal(obj, trigger) {
+        lastFocus = trigger;
+        modalBadge.textContent = obj.badge;
+        modalTitle.textContent = obj.title;
+        modalBody.textContent = obj.body;
+        modalQuote.textContent = obj.quote;
+        modalExtra.innerHTML = "";
+
+        if (obj.hasWigs) {
+          const tabs = document.createElement("div");
+          tabs.className = "wig-tabs";
+          const detail = document.createElement("div");
+          detail.className = "wig-detail";
+          wigBoxes.forEach(function (wb, idx) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip-btn" + (idx === 2 ? " active" : "");
+            b.textContent = wb.label;
+            b.addEventListener("click", function () {
+              tabs.querySelectorAll(".chip-btn").forEach(function (x) { x.classList.remove("active"); });
+              b.classList.add("active");
+              detail.textContent = wb.detail;
+            });
+            tabs.appendChild(b);
+          });
+          detail.textContent = wigBoxes[2].detail;
+          modalExtra.appendChild(tabs);
+          modalExtra.appendChild(detail);
+        }
+
+        modal.hidden = false;
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        if (lastFocus) lastFocus.focus();
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+      objectsData.forEach(function (obj) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "obj-card";
+        card.innerHTML = '<div class="obj-icon">' + obj.svg + '</div><span class="obj-kicker">' + obj.kicker + '</span><h3>' + obj.title + '</h3><p>' + obj.preview + '</p><span class="obj-cta">Soulever le volet →</span>';
+        card.addEventListener("click", function () { openObjectModal(obj, card); });
+        objectsGrid.appendChild(card);
+      });
+
+      /* ---------- 9. Carte interactive Inde -> Sicile -> Montréal ---------- */
+      const mapData = {
+        inde: {
+          title: "Smita · Badlapur, Inde",
+          sub: "Origine de la chevelure · Caste des Intouchables (dalits)",
+          desc: "Dans l’Uttar Pradesh, Smita refuse que sa fille Lalita subisse la même vie qu’elle et rêve qu’elle apprenne à lire et écrire à l’école.",
+          link: "Son offrande de cheveux devient le point de départ d’une chaîne de solidarité qu’elle n’imaginera jamais."
+        },
+        sicile: {
+          title: "Giulia · Palerme, Sicile",
+          sub: "Transformation · Atelier familial de perruques",
+          desc: "Ouvrière passionnée puis cheffe d’entreprise après la mort de son père, Giulia se bat pour sauver le savoir-faire artisanal de l’atelier face aux difficultés économiques.",
+          link: "C’est en Sicile que les cheveux venus d’Inde sont traités, décolorés, teints et assemblés selon la technique de la tresse."
+        },
+        canada: {
+          title: "Sarah · Montréal, Canada",
+          sub: "Renaissance · Avocate associée chez Johnson & Lockwood",
+          desc: "Confrontée au cancer du sein et à une mise à l’écart silencieuse au cabinet, Sarah cesse de cacher sa faiblesse et choisit de reconstruire une vie authentique pour ses enfants.",
+          link: "En quittant le salon, elle pense à la femme indienne et aux ouvrières siciliennes : « l’univers travaille de concert à sa guérison. »"
+        }
+      };
+
+      const mapDetail = document.getElementById("map-detail");
+      const mapBtns = document.querySelectorAll(".map-btn");
+
+      function selectPlace(key) {
+        const d = mapData[key];
+        mapDetail.innerHTML = '<h3>' + d.title + '</h3><small>' + d.sub + '</small><p>' + d.desc + '</p><p style="color:#f5d67b; font-weight:600; margin-bottom:0;">' + d.link + '</p>';
+        mapBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-place") === key));
+        });
+      }
+      mapBtns.forEach(function (b) {
+        b.addEventListener("click", function () { selectPlace(b.getAttribute("data-place")); });
+      });
+      ["inde", "sicile", "canada"].forEach(function (k) {
+        const node = document.getElementById("node-" + k);
+        node.addEventListener("click", function () { selectPlace(k); });
+        node.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlace(k); }
+        });
+      });
+      selectPlace("canada");
+
+      /* ---------- 10. Boîte à citations ---------- */
+      const quotes = [
+        { text: "« La bombe est lâchée. Elle vient d’exploser là dans le cabinet de ce médecin un peu gauche qui ne sait pas comment annoncer la nouvelle. »", cat: "Choc", meta: "Annonce du cancer — métaphore explosive" },
+        { text: "« Au médecin, elle ne demande pas ses chances, elle refuse de réduire son avenir à une statistique. »", cat: "Force", meta: "Séance 3 — refus de subir" },
+        { text: "« La nouvelle s’est répandue dans le cabinet comme une étincelle sur de la poudre. »", cat: "Société", meta: "Révélation du secret — comparaison" },
+        { text: "« Sarah reste bouche bée. […] Inès a parlé. Elle a rompu leur pacte, du jour au lendemain, sans prévenir. »", cat: "Société", meta: "Séance 4 — la trahison" },
+        { text: "« C’est une violence chic, une violence parfumée, une violence en costume trois-pièces. »", cat: "Société", meta: "Mise à l’écart — anaphore et oxymore" },
+        { text: "« Il lui reste encore ça : sa dignité. Le pouvoir de dire non. »", cat: "Force", meta: "Résistance intime de Sarah" },
+        { text: "« Tu es une amazone, maman. »", cat: "Force", meta: "Hannah à Sarah — image mythologique" },
+        { text: "« L’alopécie, c’est l’incarnation de la maladie. »", cat: "Choc", meta: "Le regard social sur les cheveux" },
+        { text: "« L’image que vous renvoie le miroir doit être votre alliée, non votre ennemie. »", cat: "Renaissance", meta: "La femme « Jedi » à l’hôpital (p. 227)" },
+        { text: "« Sa vie d’avant était un mensonge, celle-ci sera la vraie. »", cat: "Renaissance", meta: "Décision après le rasage (p. 233)" },
+        { text: "« Elle se dit alors que l’univers travaille de concert à sa guérison. »", cat: "Renaissance", meta: "Sortie du salon (p. 234–235)" },
+        { text: "« Celui qui sauve une vie sauve le monde entier. »", cat: "Renaissance", meta: "Phrase du Talmud (p. 235)" }
+      ];
+
+      const spotQuote = document.getElementById("spot-quote");
+      const spotMeta = document.getElementById("spot-meta");
+      const quoteFilters = document.getElementById("quote-filters");
+      const quotesGrid = document.getElementById("quotes-grid");
+      let currentSpot = 0;
+      let activeQCat = "Toutes";
+
+      function showSpot(i) {
+        currentSpot = i;
+        spotQuote.textContent = quotes[i].text;
+        spotMeta.textContent = quotes[i].cat + " · " + quotes[i].meta;
+      }
+
+      document.getElementById("btn-random-quote").addEventListener("click", function () {
+        let next = Math.floor(Math.random() * quotes.length);
+        if (next === currentSpot) next = (next + 1) % quotes.length;
+        showSpot(next);
+      });
+
+      const copyBtn = document.getElementById("btn-copy-quote");
+      copyBtn.addEventListener("click", function () {
+        const text = quotes[currentSpot].text;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = "Copié !";
+            setTimeout(function () { copyBtn.textContent = "Copier"; }, 1400);
+          }).catch(function () {
+            copyBtn.textContent = "Sélectionne le texte";
+          });
+        } else {
+          copyBtn.textContent = "Sélectionne le texte";
+        }
+      });
+
+      function renderQuotes() {
+        quotesGrid.innerHTML = "";
+        quotes.filter(function (q) { return activeQCat === "Toutes" || q.cat === activeQCat; }).forEach(function (q) {
+          const tile = document.createElement("article");
+          tile.className = "q-tile";
+          tile.innerHTML = '<span class="q-badge">' + q.cat + '</span><blockquote>' + q.text + '</blockquote><small>' + q.meta + '</small>';
+          quotesGrid.appendChild(tile);
+        });
+      }
+
+      ["Toutes", "Choc", "Société", "Force", "Renaissance"].forEach(function (cat) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (cat === "Toutes" ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", function () {
+          activeQCat = cat;
+          quoteFilters.querySelectorAll(".chip-btn").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderQuotes();
+        });
+        quoteFilters.appendChild(b);
+      });
+
+      showSpot(6);
+      renderQuotes();
+
+      /* ---------- 11. Glossaire vivant ---------- */
+      const keywords = [
+        { word: "Injonction sociale", cat: "societe", label: "Société & travail", def: "Norme ou attente implicite de la société qui pousse une personne à adopter certains choix de vie pour être acceptée. Sarah refuse celle de la perfection permanente." },
+        { word: "Plafond de verre", cat: "societe", label: "Société & travail", def: "Barrière invisible limitant l’accès des femmes aux plus hauts postes de pouvoir. Sarah l’avait franchi chez Johnson & Lockwood avant de se heurter au « mur » de la maladie." },
+        { word: "Discrimination", cat: "societe", label: "Société & travail", def: "Distinction injuste fondée notamment sur l’état de santé ou l’apparence physique. Sarah décide d’attaquer son ancien cabinet pour rendre cette injustice publique." },
+        { word: "Trahison", cat: "societe", label: "Société & travail", def: "Inès rompt son pacte de silence et révèle la maladie de Sarah ; la direction l’écarte ensuite progressivement sans le dire franchement." },
+        { word: "Violence chic", cat: "societe", label: "Société & travail", def: "Formule de l’autrice désignant la mise à l’écart feutrée au cabinet : polie en apparence, brutale dans ses effets." },
+        { word: "Cancer du sein", cat: "combat", label: "Maladie & combat", def: "Élément perturbateur du récit, surnommé « la mandarine » par Sarah. Il bouleverse son identité professionnelle et familiale." },
+        { word: "Alopécie", cat: "combat", label: "Maladie & combat", def: "Chute des cheveux liée au traitement. L’autrice la décrit comme « l’incarnation de la maladie », car elle rend le cancer visible à tous." },
+        { word: "Épée de Damoclès", cat: "combat", label: "Maladie & combat", def: "Menace grave et constante suspendue au-dessus de la tête : image du cancer capable de partir puis de revenir à tout moment." },
+        { word: "Amazone", cat: "combat", label: "Maladie & combat", def: "Guerrière antique (du grec a-mazos, « privé de mamelle »). C’est le surnom donné par Hannah à Sarah pour saluer sa bravoure." },
+        { word: "Secret (RDV H)", cat: "combat", label: "Maladie & combat", def: "Silence initial de Sarah qui dissimule ses rendez-vous médicaux sous un code afin de rester « irréprochable » aux yeux du cabinet." },
+        { word: "Tresse", cat: "lien", label: "Lien & renaissance", def: "Technique de fixation des cheveux de la perruque et métaphore centrale du roman : trois destins de femmes entremêlés." },
+        { word: "Jedi / Padawan", cat: "lien", label: "Lien & renaissance", def: "Métaphore des forums de malades : les « Jedis » sont les anciens combattants qui guident les nouveaux arrivants (« Padawans ») comme Sarah." },
+        { word: "Acceptation", cat: "lien", label: "Lien & renaissance", def: "Étape clé au salon de perruques : regarder la maladie en face comme une épreuve à traverser, et non une punition à nier." },
+        { word: "Résilience", cat: "lien", label: "Lien & renaissance", def: "Capacité à se relever après un choc. Sarah repart avec un projet de cabinet indépendant et une vie familiale retrouvée." },
+        { word: "Pacte de lecture", cat: "lien", label: "Lien & renaissance", def: "Notion clé de la Séance 1 : accord implicite ou explicite entre l’auteur et le lecteur définissant le statut du récit." }
+      ];
+
+      const kwCloud = document.getElementById("kw-cloud");
+      const kwCard = document.getElementById("kw-card");
+      const kwSearch = document.getElementById("kw-search");
+      const kwFilters = document.getElementById("kw-filters");
+      let kwCat = "all";
+      let selectedKw = keywords[0];
+
+      function renderKwCard(kw) {
+        selectedKw = kw;
+        kwCard.innerHTML = '<span class="q-badge" style="margin-bottom:0.4rem; display:inline-block;">' + kw.label + '</span><h4>' + kw.word + '</h4><p>' + kw.def + '</p>';
+      }
+
+      function renderKeywords() {
+        const q = kwSearch.value.trim().toLowerCase();
+        kwCloud.innerHTML = "";
+        const list = keywords.filter(function (k) {
+          const matchCat = kwCat === "all" || k.cat === kwCat;
+          const matchTxt = !q || k.word.toLowerCase().includes(q) || k.def.toLowerCase().includes(q);
+          return matchCat && matchTxt;
+        });
+        if (!list.length) {
+          kwCloud.innerHTML = '<span style="color:var(--ink-muted); font-size:0.9rem;">Aucun mot-clé trouvé pour « ' + q + ' ».</span>';
+          return;
+        }
+        list.forEach(function (k) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "kw-pill " + k.cat;
+          b.textContent = k.word;
+          b.setAttribute("aria-pressed", String(selectedKw.word === k.word));
+          b.addEventListener("click", function () {
+            renderKwCard(k);
+            kwCloud.querySelectorAll(".kw-pill").forEach(function (el) { el.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", "true");
+          });
+          kwCloud.appendChild(b);
+        });
+      }
+
+      [
+        { id: "all", label: "Tous" },
+        { id: "societe", label: "Société & travail" },
+        { id: "combat", label: "Maladie & combat" },
+        { id: "lien", label: "Lien & renaissance" }
+      ].forEach(function (f) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (f.id === "all" ? " active" : "");
+        b.textContent = f.label;
+        b.addEventListener("click", function () {
+          kwCat = f.id;
+          kwFilters.querySelectorAll(".chip-btn").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderKeywords();
+        });
+        kwFilters.appendChild(b);
+      });
+
+      kwSearch.addEventListener("input", renderKeywords);
+      renderKwCard(keywords[0]);
+      renderKeywords();
+
+      /* ---------- 12. Quiz interactif (8 questions) ---------- */
+      const quizQuestions = [
+        {
+          q: "Quel code secret Sarah inscrit-elle dans son agenda pour ses rendez-vous à l’hôpital ?",
+          opts: ["CLI-M", "RDV H", "DOC-1", "URG-B"],
+          ans: 1,
+          exp: "Elle code ses séances à l’hôpital sous le sigle « RDV H » pour que personne au cabinet ne se doute de rien."
+        },
+        {
+          q: "Comment s’appellent les jumeaux de Sarah ?",
+          opts: ["Lucas et Théo", "Noah et Léo", "Ethan et Simon", "Hugo et Martin"],
+          ans: 2,
+          exp: "Sarah a trois enfants : son adolescente Hannah et les jumeaux Ethan et Simon."
+        },
+        {
+          q: "À quel âge environ Sarah est-elle déjà un modèle de réussite chez Johnson & Lockwood ?",
+          opts: ["Vingt-huit ans", "Presque quarante ans", "Cinquante-cinq ans", "Soixante ans"],
+          ans: 1,
+          exp: "Le roman précise : « Elle était, à presque quarante ans, un modèle de réussite pour les avocats de sa génération. »"
+        },
+        {
+          q: "Quel associé Johnson impose-t-il à Sarah sur le dossier Bilgouvar ?",
+          opts: ["Gary Curst", "Ron Lockwood", "David Miller", "Paul Cohen"],
+          ans: 0,
+          exp: "Sous prétexte de « travail en équipe », Johnson adjoint Gary Curst à Sarah sur ce dossier crucial."
+        },
+        {
+          q: "Qui remet à Sarah la petite carte du salon de perruques ?",
+          opts: ["Sa fille Hannah", "Inès, sa collaboratrice", "Une femme rencontrée à l’hôpital (« Jedi »)", "La vendeuse du magasin"],
+          ans: 2,
+          exp: "Une autre patiente expérimentée (« une Jedi, sans aucun doute ») lui donne la carte après un après-midi de discussion pendant le traitement."
+        },
+        {
+          q: "Environ combien d’heures de travail et de cheveux a nécessité la perruque en cheveux humains ?",
+          opts: ["12 heures / 20 000 cheveux", "40 heures / 75 000 cheveux", "80 heures / 150 000 cheveux", "200 heures / 500 000 cheveux"],
+          ans: 2,
+          exp: "La vendeuse explique : « Quatre-vingts heures de travail, pour cent cinquante mille cheveux environ. »"
+        },
+        {
+          q: "Que signifie l’étymologie du mot « Amazone » rappelée dans le livre ?",
+          opts: ["« Femme libre »", "« Privé de mamelle » (a-mazos)", "« Guerrière du Nord »", "« Mère invulnérable »"],
+          ans: 1,
+          exp: "Le roman rappelle que le mot vient du grec mazos (« mamelle »), précédé du a privatif (« privé de »)."
+        },
+        {
+          q: "Qui réalise le film « La Tresse » sorti en France le 29 novembre 2023 ?",
+          opts: ["Sarah Kaminsky", "Laetitia Colombani", "Kim Raver", "Ludovico Einaudi"],
+          ans: 1,
+          exp: "Laetitia Colombani adapte elle-même son roman au cinéma (musique de Ludovico Einaudi, Kim Raver dans le rôle de Sarah)."
+        }
+      ];
+
+      let qIdx = 0, qScore = 0;
+      const qActive = document.getElementById("quiz-active");
+      const qResult = document.getElementById("quiz-result");
+      const qStep = document.getElementById("quiz-step");
+      const qScoreEl = document.getElementById("quiz-score");
+      const qBar = document.getElementById("quiz-progress");
+      const qText = document.getElementById("quiz-question");
+      const qOpts = document.getElementById("quiz-options");
+      const qFb = document.getElementById("quiz-feedback");
+      const qNext = document.getElementById("quiz-next");
+
+      function renderQuizQ() {
+        const cur = quizQuestions[qIdx];
+        qStep.textContent = "Question " + (qIdx + 1) + " / " + quizQuestions.length;
+        qScoreEl.textContent = "Score : " + qScore;
+        qBar.style.width = ((qIdx / quizQuestions.length) * 100) + "%";
+        qText.textContent = cur.q;
+        qOpts.innerHTML = "";
+        qFb.hidden = true;
+        qNext.hidden = true;
+
+        cur.opts.forEach(function (label, idx) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "quiz-opt";
+          b.textContent = label;
+          b.addEventListener("click", function () {
+            const all = qOpts.querySelectorAll(".quiz-opt");
+            all.forEach(function (el) { el.disabled = true; });
+            if (idx === cur.ans) {
+              b.classList.add("correct");
+              qScore++;
+              qScoreEl.textContent = "Score : " + qScore;
+              qFb.textContent = "Bravo ! " + cur.exp;
+            } else {
+              b.classList.add("wrong");
+              all[cur.ans].classList.add("correct");
+              qFb.textContent = "Pas tout à fait — " + cur.exp;
+            }
+            qFb.hidden = false;
+            qNext.textContent = qIdx === quizQuestions.length - 1 ? "Voir mon score →" : "Question suivante →";
+            qNext.hidden = false;
+          });
+          qOpts.appendChild(b);
+        });
+      }
+
+      qNext.addEventListener("click", function () {
+        if (qIdx < quizQuestions.length - 1) {
+          qIdx++;
+          renderQuizQ();
+        } else {
+          qBar.style.width = "100%";
+          qActive.hidden = true;
+          qResult.hidden = false;
+          document.getElementById("quiz-final-score").textContent = qScore + " / " + quizQuestions.length;
+          const title = document.getElementById("quiz-final-title");
+          const msg = document.getElementById("quiz-final-msg");
+          if (qScore >= 7) {
+            title.textContent = "Vraie maîtrise du personnage !";
+            msg.textContent = "Tu es prêt(e) pour l’oral et pour défendre Sarah devant toute la classe.";
+          } else if (qScore >= 5) {
+            title.textContent = "Solide ! Encore un petit détail à revoir.";
+            msg.textContent = "Parcours la frise chronologique ou le cabinet des objets pour viser le sans-faute.";
+          } else {
+            title.textContent = "Bon début !";
+            msg.textContent = "Relis les étapes clés ci-dessus et retente le quiz pour battre ton record.";
+          }
+        }
+      });
+
+      document.getElementById("quiz-restart").addEventListener("click", function () {
+        qIdx = 0; qScore = 0;
+        qResult.hidden = true;
+        qActive.hidden = false;
+        renderQuizQ();
+      });
+
+      renderQuizQ();
+
+      /* ---------- 13. Bloc "Raisons de mon choix" éditable ---------- */
+      const DEFAULT_CHOICE = "J’ai choisi Sarah parce que son histoire montre une pression très actuelle : devoir rester forte et performante en permanence, même face à la maladie. Ce qui m’a marqué(e), c’est son évolution : passer d’une femme qui contrôle tout dans le secret à une mère qui assume ses failles pour vivre une vraie vie.";
+      const choiceEditor = document.getElementById("choice-editor");
+      const choiceSaved = document.getElementById("choice-saved");
+
+      try {
+        const saved = localStorage.getItem("sarah_choice_note");
+        choiceEditor.value = saved !== null ? saved : DEFAULT_CHOICE;
+      } catch (e) {
+        choiceEditor.value = DEFAULT_CHOICE;
+      }
+
+      choiceEditor.addEventListener("input", function () {
+        try {
+          localStorage.setItem("sarah_choice_note", choiceEditor.value);
+          choiceSaved.textContent = "Sauvegardé automatiquement";
+        } catch (e) {
+          choiceSaved.textContent = "Modification active (temporaire)";
+        }
+      });
+
+      document.getElementById("btn-reset-choice").addEventListener("click", function () {
+        choiceEditor.value = DEFAULT_CHOICE;
+        try { localStorage.removeItem("sarah_choice_note"); } catch (e) {}
+        choiceSaved.textContent = "Texte par défaut restauré";
+      });
+
+      /* ---------- 14. Auto-évaluation sur 20 ---------- */
+      const rubric = [
+        { label: "Le travail rendu répond bien au principe du lapbook", pts: 3 },
+        { label: "Le travail est soigné, esthétique", pts: 3 },
+        { label: "Le travail rendu reflète bien le personnage étudié", pts: 2 },
+        { label: "Maîtrise de la langue", pts: 4 },
+        { label: "Les informations sur le personnage sont bien présentes", pts: 4 },
+        { label: "Les mots clés sont pertinents", pts: 4 }
+      ];
+      const rubricList = document.getElementById("rubric-list");
+      const rubricTotal = document.getElementById("rubric-total");
+
+      function updateRubric() {
+        let sum = 0;
+        rubricList.querySelectorAll("input[type='checkbox']").forEach(function (cb) {
+          if (cb.checked) sum += Number(cb.dataset.pts);
+        });
+        rubricTotal.textContent = "Total coché : " + sum + " / 20";
+      }
+
+      rubric.forEach(function (r, i) {
+        const row = document.createElement("div");
+        row.className = "rubric-item";
+        const id = "rub-" + i;
+        row.innerHTML = '<label for="' + id + '"><input type="checkbox" id="' + id + '" data-pts="' + r.pts + '" checked><span>' + r.label + '</span></label><strong>' + r.pts + ' pts</strong>';
+        row.querySelector("input").addEventListener("change", updateRubric);
+        rubricList.appendChild(row);
+      });
+      updateRubric();
     })();
   </script>
 </body>
-</html>
+  </html>
