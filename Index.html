@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lapbook — Sarah Cohen (La Tresse)</title>
+  <style>
+    :root {
+      --bg: #0c1d33;
+      --bg-grad: #162e4d;
+      --paper: #f7f8fa;
+      --card: #ffffff;
+      --ink: #1a2433;
+      --muted: #4a596e;
+      --gold: #c9a227;
+      --gold-soft: #f9f2d8;
+      --red: #a62639;
+      --red-soft: #fbecef;
+      --blue-soft: #eaf0f7;
+      --border: #d5dce6;
+      --shadow: 0 10px 26px rgba(6, 16, 29, 0.28);
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --bg: #000000;
+      --bg-grad: #000000;
+      --paper: #ffffff;
+      --card: #ffffff;
+      --ink: #000000;
+      --muted: #1f1f1f;
+      --gold: #7a5800;
+      --gold-soft: #fff6cc;
+      --red: #7a0018;
+      --red-soft: #ffe6eb;
+      --blue-soft: #e6f0ff;
+      --border: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background: radial-gradient(circle at top, var(--bg-grad), var(--bg));
+      min-height: 100vh;
+    }
+
+    /* Lien d'évitement clavier / lecteur d'écran */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--gold);
+      color: #000;
+      padding: 0.6rem 1rem;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      z-index: 1000;
+      border-radius: 0 0 6px 0;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    /* Focus clavier très visible */
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    .wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Barre d'accessibilité */
+    .a11y-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0.6rem 0.9rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      color: #f4f6f9;
+    }
+
+    body.high-contrast .a11y-bar {
+      background: #000;
+      border: 2px solid #fff;
+    }
+
+    .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .a11y-btn {
+      background: #ffffff;
+      color: #0c1d33;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .a11y-btn:hover,
+    .a11y-btn[aria-pressed="true"] {
+      background: var(--gold);
+      color: #000000;
+    }
+
+    .nav-jump {
+      color: #ffffff;
+      text-decoration: underline;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.4rem;
+    }
+
+    /* En-tête */
+    header {
+      text-align: center;
+      color: #f8f9fb;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      color: #f5d87d;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 0.2rem 0;
+      color: #dce4ef;
+      font-size: 1rem;
+    }
+
+    .tagline {
+      display: inline-block;
+      margin-top: 0.65rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid #f5d87d;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      color: #ffffff;
+      background: rgba(166, 38, 57, 0.35);
+    }
+
+    /* Triptyque 3 volets */
+    .triptyque {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .volet {
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--red);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .volet-centre {
+      border-top-color: var(--gold);
+    }
+
+    .volet h2 {
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0c1d33;
+    }
+
+    body.high-contrast .volet h2 {
+      color: #000;
+    }
+
+    .sub-title {
+      margin: 1.2rem 0 0.55rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--red);
+    }
+
+    .hint {
+      margin: 0 0 0.75rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Accordéon (Volet gauche) */
+    details.step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+    }
+
+    details.step summary {
+      padding: 0.65rem 0.8rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink);
+    }
+
+    details.step summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.step summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      color: var(--red);
+    }
+
+    details.step[open] summary {
+      background: var(--red-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.step[open] summary::after {
+      content: "−";
+    }
+
+    details.step p {
+      margin: 0;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    /* Cartes d'information simples */
+    .note-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    .note-box.blue {
+      background: var(--blue-soft);
+      border-left-color: #0c1d33;
+    }
+
+    .note-box strong {
+      font-family: Arial, sans-serif;
+    }
+
+    /* Emplacement portrait SVG (ou photo sarah.jpg optionnelle) */
+    .portrait-frame {
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .portrait-frame img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 0.5rem;
+    }
+
+    .portrait-frame figcaption {
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Cartes interactives du portrait (accessibles clic + clavier) */
+    .portrait-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .flip-btn {
+      width: 100%;
+      min-height: 112px;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      background: #0c1d33;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: inherit;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    body.high-contrast .flip-btn {
+      background: #000000;
+      border-color: #000000;
+    }
+
+    .flip-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .flip-btn[aria-expanded="true"] {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--red);
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .flip-btn .front-label {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .flip-btn .tap-hint {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-top: 0.25rem;
+    }
+
+    .flip-btn .back-text {
+      display: none;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-top: 0.25rem;
+    }
+
+    .flip-btn[aria-expanded="true"] .tap-hint {
+      display: none;
+    }
+
+    .flip-btn[aria-expanded="true"] .front-label {
+      color: var(--red);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    .flip-btn[aria-expanded="true"] .back-text {
+      display: block;
+    }
+
+    /* Symboles SVG */
+    .symbols-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .symbol-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.25rem;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+
+    .symbol-card svg {
+      display: block;
+      margin: 0 auto 0.25rem;
+    }
+
+    /* Enveloppe à citations (Volet droit) */
+    .envelope-btn {
+      width: 100%;
+      background: var(--gold-soft);
+      border: 2px dashed var(--gold);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #4f3a00;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .envelope-btn:hover {
+      background: #f3e6b3;
+    }
+
+    .quote-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.9rem;
+      margin-top: 0.7rem;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .quote-card blockquote {
+      margin: 0 0 0.35rem;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .quote-meta {
+      font-family: Arial, sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .toggle-all-btn {
+      margin-top: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .all-quotes-list {
+      margin: 0.65rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.85rem;
+    }
+
+    .all-quotes-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Mots-clés interactifs */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .tag {
+      font-family: Arial, sans-serif;
+      font-size: 0.76rem;
+      padding: 0.3rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tag-societe {
+      border-color: #0c1d33;
+      background: #eaf0f7;
+    }
+
+    .tag-combat {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .tag-lien {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .tag[aria-pressed="true"] {
+      background: #0c1d33;
+      color: #ffffff;
+      border-color: #0c1d33;
+    }
+
+    body.high-contrast .tag[aria-pressed="true"] {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .keyword-def {
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      min-height: 2.8rem;
+    }
+
+    /* Pied de page */
+    footer {
+      text-align: center;
+      color: #d8e1ed;
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Responsive mobile & tablette */
+    @media (max-width: 980px) {
+      .triptyque {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0.75rem;
+      }
+      .portrait-grid {
+        grid-template-columns: 1fr;
+      }
+      .symbols-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Respect des préférences d'animation réduite */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Version imprimable / export PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+      }
+      .a11y-bar,
+      .skip-link,
+      .envelope-btn,
+      .toggle-all-btn,
+      .tap-hint {
+        display: none !important;
+      }
+      header,
+      header h1,
+      header p,
+      footer {
+        color: #000000;
+      }
+      .tagline {
+        color: #000000;
+        border-color: #000000;
+        background: transparent;
+      }
+      .triptyque {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.6rem;
+      }
+      .volet {
+        box-shadow: none;
+        border: 1px solid #000000;
+      }
+      .flip-btn .back-text {
+        display: block;
+      }
+      .flip-btn {
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #000000;
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#lapbook">Aller au contenu principal du lapbook</a>
+
+  <div class="wrapper">
+    <!-- Barre d'accessibilité -->
+    <nav class="a11y-bar" aria-label="Options d’accessibilité et navigation">
+      <div class="a11y-group">
+        <a class="nav-jump" href="#volet-gauche">Itinéraire</a>
+        <a class="nav-jump" href="#volet-centre">Portrait</a>
+        <a class="nav-jump" href="#volet-droit">Extraits &amp; mots-clés</a>
+      </div>
+      <div class="a11y-group">
+        <button type="button" class="a11y-btn" id="btn-font-down" aria-label="Réduire la taille du texte">A−</button>
+        <button type="button" class="a11y-btn" id="btn-font-up" aria-label="Agrandir la taille du texte">A+</button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">Contraste élevé</button>
+        <button type="button" class="a11y-btn" onclick="window.print()">Imprimer</button>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Lapbook : Sarah Cohen</h1>
+      <p><em>La Tresse</em>, de Laetitia Colombani</p>
+      <span class="tagline">Dire NON à l’injonction de perfection</span>
+    </header>
+
+    <main id="lapbook" class="triptyque">
+      <!-- VOLET GAUCHE -->
+      <section class="volet" id="volet-gauche" aria-labelledby="titre-gauche">
+        <h2 id="titre-gauche">Informations utiles</h2>
+        <p class="hint">Clique ou appuie sur Entrée pour ouvrir chaque étape de l’itinéraire de Sarah.</p>
+
+        <details class="step" open>
+          <summary>1. Une vie minutée</summary>
+          <p>Avocate associée reconnue chez <strong>Johnson &amp; Lockwood</strong> à Montréal, Sarah est «&nbsp;en lutte contre le temps&nbsp;» entre son cabinet et ses trois enfants. Elle fait partie des femmes qui ont vaincu le plafond de verre.</p>
+        </details>
+
+        <details class="step">
+          <summary>2. Le choc du diagnostic</summary>
+          <p>On lui découvre un cancer du sein (une tumeur comparée à une mandarine). Elle refuse de réduire son avenir à une statistique et décide de ne rien dire à personne, ni à ses enfants ni au cabinet.</p>
+        </details>
+
+        <details class="step">
+          <summary>3. La trahison d’Inès</summary>
+          <p>Sarah avait oublié que la mère de sa jeune collaboratrice Inès était malade. Quand le secret est révélé, la nouvelle se répand au cabinet «&nbsp;comme une étincelle sur de la poudre&nbsp;».</p>
+        </details>
+
+        <details class="step">
+          <summary>4. La mise à l’écart</summary>
+          <p>On «&nbsp;oublie&nbsp;» de la convier aux réunions («&nbsp;On ne voulait pas te déranger&nbsp;») et on lui impose <strong>Gary Curst</strong> sur le dossier Bilgouvar : une «&nbsp;violence chic, une violence parfumée, une violence en costume trois-pièces&nbsp;».</p>
+        </details>
+
+        <details class="step">
+          <summary>5. Le tournant et la renaissance</summary>
+          <p>Grâce à la carte d’une femme rencontrée à l’hôpital («&nbsp;une Jedi, sans aucun doute&nbsp;»), Sarah se rend au salon de perruques, se fait raser la tête et choisit un modèle en cheveux indiens traités en Sicile (quatre-vingts heures de travail, environ cent cinquante mille cheveux). Elle décide de monter son propre cabinet et d’attaquer Johnson &amp; Lockwood pour discrimination.</p>
+        </details>
+
+        <h3 class="sub-title">Raisons de mon choix</h3>
+        <div class="note-box">
+          <!-- Tu peux remplacer ce texte par ton ressenti personnel -->
+          <p style="margin:0;">J’ai choisi Sarah parce que son histoire montre une pression très actuelle : devoir rester forte et performante en permanence, même dans la maladie. Son évolution — accepter ses failles pour mener une vie plus vraie avec ses enfants — m’a particulièrement touché(e).</p>
+        </div>
+      </section>
+
+      <!-- VOLET CENTRE -->
+      <section class="volet volet-centre" id="volet-centre" aria-labelledby="titre-centre">
+        <h2 id="titre-centre">Portrait de Sarah</h2>
+
+        <figure class="portrait-frame">
+          <!-- Emplacement optionnel : pour afficher ta photo, place-la sous le nom "sarah.jpg" dans le même dossier GitHub et décommente la ligne <img> ci-dessous :
+          <img src="sarah.jpg" alt="Portrait illustré de Sarah Cohen à Montréal">
+          -->
+          <svg width="240" height="84" viewBox="0 0 240 84" role="img" aria-label="Symbole d’une tresse à trois brins reliant trois destins entre l’Inde, la Sicile et Montréal">
+            <path d="M12 24 C60 6, 90 66, 132 42 C168 22, 194 12, 228 32" fill="none" stroke="#a62639" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 42 C60 72, 96 14, 132 42 C168 70, 196 58, 228 42" fill="none" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 60 C60 40, 96 48, 132 42 C168 36, 194 42, 228 52" fill="none" stroke="#0c1d33" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="14" cy="42" r="5" fill="#a62639"/>
+            <circle cx="120" cy="42" r="5" fill="#c9a227"/>
+            <circle cx="226" cy="42" r="5" fill="#0c1d33"/>
+          </svg>
+          <figcaption>Trois brins, trois destins : Inde → Sicile → Montréal</figcaption>
+        </figure>
+
+        <p class="hint">Active chaque carte (clic ou clavier) pour révéler le détail du portrait.</p>
+
+        <div class="portrait-grid">
+          <button type="button" class="flip-btn" aria-expanded="false">
+            <span class="front-label">Identité</span>
+            <span class="tap-hint">Afficher</span>
+            <span class="back-text"><strong>Sarah Cohen</strong> vit à Montréal (Canada). Elle est de religion juive.</span>
+          </button>
+
+          <button type="button" class="flip-btn" aria-expanded="false">
+            <span class="front-label">Famille</span>
+            <span class="tap-hint">Afficher</span>
+            <span class="back-text">Divorcée de ses deux maris, mère de 3 enfants : des jumeaux et sa fille <strong>Hannah</strong>.</span>
+          </button>
+
+          <button type="button" class="flip-btn" aria-expanded="false">
+            <span class="front-label">Métier</span>
+            <span class="tap-hint">Afficher</span>
+            <span class="back-text">Avocate associée chez <strong>Johnson &amp; Lockwood</strong>, respectée et redoutée dans le monde des affaires.</span>
+          </button>
+
+          <button type="button" class="flip-btn" aria-expanded="false">
+            <span class="front-label">Physique</span>
+            <span class="tap-hint">Afficher</span>
+            <span class="back-text">Tailleurs soignés et maquillage parfait ; puis teint pâle, yeux cernés, crâne rasé et perruque en cheveux humains.</span>
+          </button>
+
+          <button type="button" class="flip-btn" aria-expanded="false">
+            <span class="front-label">Caractère</span>
+            <span class="tap-hint">Afficher</span>
+            <span class="back-text">Déterminée, combative et exigeante, mais aussi une mère «&nbsp;bienveillante, tendre et attentionnée&nbsp;».</span>
+          </button>
+
+          <button type="button" class="flip-btn" aria-expanded="false">
+            <span class="front-label">Épreuve</span>
+            <span class="tap-hint">Afficher</span>
+            <span class="back-text">Un cancer du sein décrit comme «&nbsp;une maladie au long cours, une maladie vicieuse, pernicieuse&nbsp;», doublé d’une mise à l’écart au travail.</span>
+          </button>
+        </div>
+
+        <h3 class="sub-title">Ce qu’il faut retenir</h3>
+        <div class="note-box blue">
+          <p style="margin:0;">Sarah cesse de vivre dans le mensonge : elle choisit d’assumer «&nbsp;ses cicatrices, ses failles et ses blessures&nbsp;». Grâce au regard de sa fille (l’amazone) et à la perruque venue d’Inde et de Sicile, elle transforme l’épreuve en combat pour la dignité.</p>
+        </div>
+
+        <h3 class="sub-title">Images &amp; symboles</h3>
+        <div class="symbols-grid">
+          <div class="symbol-card">
+            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+              <rect x="2" y="8" width="7" height="20" fill="#a62639"/>
+              <rect x="9" y="8" width="18" height="20" fill="#ffffff" stroke="#d5dce6"/>
+              <rect x="27" y="8" width="7" height="20" fill="#a62639"/>
+              <polygon points="18,12 20,17 24,17 21,20 22,23 18,21 14,23 15,20 12,17 16,17" fill="#a62639"/>
+            </svg>
+            Canada
+          </div>
+          <div class="symbol-card">
+            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+              <line x1="18" y1="6" x2="18" y2="29" stroke="#0c1d33" stroke-width="2.5"/>
+              <line x1="8" y1="12" x2="28" y2="12" stroke="#c9a227" stroke-width="2.5"/>
+              <path d="M5 20 L8 12 L11 20 Z" fill="#c9a227"/>
+              <path d="M25 20 L28 12 L31 20 Z" fill="#c9a227"/>
+              <line x1="12" y1="29" x2="24" y2="29" stroke="#0c1d33" stroke-width="3"/>
+            </svg>
+            Justice
+          </div>
+          <div class="symbol-card">
+            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+              <g stroke="#2c5f8a" stroke-width="2.2" stroke-linecap="round">
+                <line x1="18" y1="5" x2="18" y2="31"/>
+                <line x1="7" y1="11.5" x2="29" y2="24.5"/>
+                <line x1="29" y1="11.5" x2="7" y2="24.5"/>
+              </g>
+              <circle cx="18" cy="18" r="3.5" fill="#eaf0f7" stroke="#2c5f8a" stroke-width="1.5"/>
+            </svg>
+            Hiver
+          </div>
+          <div class="symbol-card">
+            <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+              <ellipse cx="18" cy="16" rx="9" ry="11" fill="#eaf0f7" stroke="#c9a227" stroke-width="2.5"/>
+              <line x1="18" y1="27" x2="18" y2="32" stroke="#c9a227" stroke-width="2.5"/>
+              <line x1="12" y1="32" x2="24" y2="32" stroke="#c9a227" stroke-width="2.5"/>
+            </svg>
+            Miroir
+          </div>
+        </div>
+      </section>
+
+      <!-- VOLET DROIT -->
+      <section class="volet" id="volet-droit" aria-labelledby="titre-droit">
+        <h2 id="titre-droit">Extraits marquants</h2>
+
+        <button type="button" class="envelope-btn" id="btn-next-quote">
+          <span aria-hidden="true">✉️</span>
+          <span>Ouvrir l’enveloppe (extrait suivant)</span>
+        </button>
+
+        <div class="quote-card" aria-live="polite" aria-atomic="true">
+          <blockquote id="quote-text"></blockquote>
+          <div class="quote-meta" id="quote-meta"></div>
+        </div>
+
+        <button type="button" class="toggle-all-btn" id="btn-toggle-quotes" aria-expanded="false" aria-controls="all-quotes">
+          Voir tous les extraits
+        </button>
+        <ul class="all-quotes-list" id="all-quotes" hidden></ul>
+
+        <h3 class="sub-title">L’injonction sociale combattue</h3>
+        <div class="note-box">
+          <p style="margin:0;"><strong>Attente de la société :</strong> rester une femme invulnérable et toujours performante, sans jamais montrer de faiblesse.</p>
+          <p style="margin:0.45rem 0 0;"><strong>Son refus :</strong> «&nbsp;Sa vie d’avant était un mensonge, celle-ci sera la vraie.&nbsp;»</p>
+        </div>
+
+        <h3 class="sub-title">Mots-clés pertinents</h3>
+        <p class="hint">Clique sur un mot-clé pour lire son lien avec le roman.</p>
+        <div class="tag-list" id="tag-list" role="group" aria-label="Mots-clés de Sarah Cohen"></div>
+        <div class="keyword-def" id="keyword-def" aria-live="polite">
+          Sélectionne un mot-clé pour afficher son explication.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Lapbook numérique — <em>La Tresse</em> de Laetitia Colombani — Séquence «&nbsp;Lire et suivre un personnage&nbsp;»
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const quotes = [
+        {
+          text: "« La bombe est lâchée. Elle vient d’exploser là dans le cabinet de ce médecin un peu gauche qui ne sait pas comment annoncer la nouvelle. »",
+          meta: "Extrait 1 / 6 — L’annonce brutale du cancer"
+        },
+        {
+          text: "« C’est une violence chic, une violence parfumée, une violence en costume trois-pièces. »",
+          meta: "Extrait 2 / 6 — La mise à l’écart au cabinet"
+        },
+        {
+          text: "« Tu es une amazone, maman. »",
+          meta: "Extrait 3 / 6 — Les mots de sa fille Hannah"
+        },
+        {
+          text: "« L’image que vous renvoie le miroir doit être votre alliée, non votre ennemie. »",
+          meta: "Extrait 4 / 6 — Conseil de la femme rencontrée à l’hôpital (p. 227)"
+        },
+        {
+          text: "« Elle se dit alors que l’univers travaille de concert à sa guérison. »",
+          meta: "Extrait 5 / 6 — En sortant du salon de perruques (p. 234–235)"
+        },
+        {
+          text: "« Celui qui sauve une vie sauve le monde entier. »",
+          meta: "Extrait 6 / 6 — Phrase du Talmud à laquelle elle songe (p. 235)"
+        }
+      ];
+
+      const keywords = [
+        { label: "Injonction sociale", cat: "tag-societe", def: "Norme ou attente implicite de la société qui pousse à adopter certains choix pour être accepté." },
+        { label: "Plafond de verre", cat: "tag-societe", def: "Barrière invisible limitant l’accès des femmes aux plus hauts postes ; Sarah l’avait brisé au cabinet." },
+        { label: "Discrimination", cat: "tag-societe", def: "Mise à l’écart subie par Sarah à cause de sa maladie, contre laquelle elle décide d’agir en justice." },
+        { label: "Trahison", cat: "tag-societe", def: "Inès rompt son pacte de silence et révèle le secret de Sarah dans tout le cabinet." },
+        { label: "Cancer du sein", cat: "tag-combat", def: "Élément perturbateur du récit, déclenchant la chute professionnelle puis la renaissance de Sarah." },
+        { label: "Secret", cat: "tag-combat", def: "Silence choisi au début pour protéger ses enfants et son statut au bureau." },
+        { label: "Alopécie", cat: "tag-combat", def: "Perte de cheveux présentée par l’autrice comme « l’incarnation de la maladie »." },
+        { label: "Amazone", cat: "tag-combat", def: "Image de guerrière utilisée par Hannah pour saluer la force et le courage de sa mère." },
+        { label: "Tresse", cat: "tag-lien", def: "Technique utilisée pour fixer les cheveux humains sur la perruque, et symbole du lien entre les trois femmes." },
+        { label: "Solidarité", cat: "tag-lien", def: "Aide discrète de la patiente « Jedi », des ouvrières siciliennes et de la donneuse indienne." },
+        { label: "Acceptation", cat: "tag-lien", def: "Au salon, Sarah regarde enfin la maladie en face et cesse de la nier." },
+        { label: "Renaissance", cat: "tag-lien", def: "Nouveau départ plus vrai : son propre cabinet et du temps retrouvé avec ses enfants." }
+      ];
+
+      // Citations (enveloppe interactive)
+      let quoteIndex = 0;
+      const quoteText = document.getElementById("quote-text");
+      const quoteMeta = document.getElementById("quote-meta");
+      const allQuotesList = document.getElementById("all-quotes");
+      const btnToggleQuotes = document.getElementById("btn-toggle-quotes");
+
+      function renderQuote() {
+        quoteText.textContent = quotes[quoteIndex].text;
+        quoteMeta.textContent = quotes[quoteIndex].meta;
+      }
+
+      document.getElementById("btn-next-quote").addEventListener("click", function () {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        renderQuote();
+      });
+
+      quotes.forEach(function (q) {
+        const li = document.createElement("li");
+        li.textContent = q.text + " (" + q.meta.replace(/^Extrait \d+ \/ \d+ — /, "") + ")";
+        allQuotesList.appendChild(li);
+      });
+
+      btnToggleQuotes.addEventListener("click", function () {
+        const expanded = btnToggleQuotes.getAttribute("aria-expanded") === "true";
+        btnToggleQuotes.setAttribute("aria-expanded", String(!expanded));
+        allQuotesList.hidden = expanded;
+        btnToggleQuotes.textContent = expanded ? "Voir tous les extraits" : "Masquer la liste";
+      });
+
+      renderQuote();
+
+      // Cartes du portrait (clic + clavier)
+      document.querySelectorAll(".flip-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      // Mots-clés cliquables
+      const tagList = document.getElementById("tag-list");
+      const keywordDef = document.getElementById("keyword-def");
+
+      keywords.forEach(function (kw) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag " + kw.cat;
+        btn.textContent = kw.label;
+        btn.setAttribute("aria-pressed", "false");
+
+        btn.addEventListener("click", function () {
+          tagList.querySelectorAll(".tag").forEach(function (el) {
+            el.setAttribute("aria-pressed", "false");
+          });
+          btn.setAttribute("aria-pressed", "true");
+          keywordDef.textContent = kw.label + " : " + kw.def;
+        });
+
+        tagList.appendChild(btn);
+      });
+
+      // Contrôles d'accessibilité (taille de texte + contraste)
+      let scale = 1;
+      document.getElementById("btn-font-up").addEventListener("click", function () {
+        scale = Math.min(1.3, +(scale + 0.1).toFixed(2));
+        document.documentElement.style.setProperty("--font-scale", String(scale));
+      });
+      document.getElementById("btn-font-down").addEventListener("click", function () {
+        scale = Math.max(0.85, +(scale - 0.1).toFixed(2));
+        document.documentElement.style.setProperty("--font-scale", String(scale));
+      });
+
+      const contrastBtn = document.getElementById("btn-contrast");
+      contrastBtn.addEventListener("click", function () {
+        const active = document.body.classList.toggle("high-contrast");
+        contrastBtn.setAttribute("aria-pressed", String(active));
+      });
+    })();
+  </script>
+</body>
+</html>
