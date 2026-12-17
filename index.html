@@ -1182,18 +1182,15 @@
       line-height: 1.1;
     }
 
-    /* Extras: Book info + Editable choice + Rubric */
-    .extras-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
+    /* Book info card */
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.4rem;
       box-shadow: var(--shadow);
+      max-width: 780px;
+      margin: 0 auto;
     }
     .panel-card h3 {
       font-family: var(--serif);
@@ -1211,51 +1208,6 @@
       border-bottom: 1px dashed var(--border);
     }
     .fact-list li:last-child { border-bottom: none; }
-    .choice-box {
-      width: 100%;
-      min-height: 118px;
-      padding: 0.85rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      resize: vertical;
-    }
-    .rubric-box {
-      margin-top: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.3rem 1.4rem;
-      box-shadow: var(--shadow);
-    }
-    .rubric-box summary {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .rubric-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-    .rubric-item label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; }
-    .rubric-item input { width: 18px; height: 18px; accent-color: var(--crimson); }
-    .rubric-total {
-      margin-top: 0.85rem;
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--crimson);
-      text-align: right;
-    }
 
     footer {
       background: #0b1628;
@@ -1278,8 +1230,7 @@
       .ba-stage,
       .info-grid,
       .cast-grid,
-      .quotes-grid,
-      .extras-grid { grid-template-columns: 1fr; }
+      .quotes-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
     @media (max-width: 520px) {
@@ -1535,7 +1486,7 @@
               <h4>Avant : « une femme coupée en deux »</h4>
               <ul>
                 <li>L’alarme sonne, course effrénée contre la montre.</li>
-                <li>Cache ses enfants (sièges bébé dans le coffre) et sa maladie (`RDV H`).</li>
+                <li>Cache ses enfants (sièges bébé dans le coffre) et sa maladie (RDV H).</li>
                 <li>Veut rester « l’un des piliers » invincibles du cabinet.</li>
                 <li>Refuse de paraître fragile devant ses fils, sa fille et ses collègues.</li>
                 <li>Vit sous l’épée de Damoclès du secret et de la rumeur.</li>
@@ -1728,47 +1679,25 @@
       </div>
     </section>
 
-    <!-- CHAPITRE 8 : Autour du roman, choix perso & auto-évaluation -->
+    <!-- CHAPITRE 8 : Autour du roman -->
     <section class="chapter alt" id="bonus">
       <div class="container">
-        <div class="chapter-header reveal">
+        <div class="chapter-header reveal" style="text-align:center; margin-left:auto; margin-right:auto;">
           <span class="chapter-num">Chapitre 08 · Pour aller plus loin</span>
-          <h2>Autour du roman &amp; ton avis personnel</h2>
-          <p>Des repères clés sur l’œuvre de Laetitia Colombani, un espace modifiable pour tes raisons de choix, et la grille sur 20 pour vérifier ton lapbook.</p>
+          <h2>Autour du roman</h2>
+          <p>Des repères clés sur l’œuvre de Laetitia Colombani et ses adaptations.</p>
         </div>
 
-        <div class="extras-grid reveal">
-          <div class="panel-card">
-            <h3>Repères sur <em>La Tresse</em></h3>
-            <ul class="fact-list">
-              <li><strong>Autrice :</strong> Laetitia Colombani, née en 1976 à Bordeaux (romancière, réalisatrice, scénariste et comédienne).</li>
-              <li><strong>Publication :</strong> 10 mai 2017 aux éditions Grasset (224 pages, grand format), suivi de la parution au Livre de poche en 2018.</li>
-              <li><strong>Succès mondial :</strong> vendu à plus de deux millions d’exemplaires dans le monde, traduit en quarante langues et couronné d’une vingtaine de prix littéraires.</li>
-              <li><strong>Autres adaptations :</strong> un album jeunesse centré sur Smita (<em>La Tresse ou le Voyage de Lalita</em>, Grasset, 2018) et une bande dessinée (éditions Soleil, 2022, 128 pages, Lylian et Algésiras).</li>
-              <li><strong>Film :</strong> réalisé par Laetitia Colombani (scénario avec Sarah Kaminsky, musique de Ludovico Einaudi), sorti le 29 novembre 2023 (120 min), avec <strong>Kim Raver</strong> dans le rôle de Sarah.</li>
-            </ul>
-          </div>
-
-          <div class="panel-card">
-            <h3>Raisons de mon choix &amp; à retenir</h3>
-            <label for="choice-editor" style="display:block; font-size:0.84rem; font-weight:700; color:var(--crimson); margin-bottom:0.4rem;">Modifiable (sauvegardé sur cet appareil) :</label>
-            <textarea class="choice-box" id="choice-editor"></textarea>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.55rem; flex-wrap:wrap;">
-              <span id="choice-saved" style="font-size:0.78rem; color:var(--ink-muted);">Prêt à personnaliser</span>
-              <button type="button" class="chip-btn" id="btn-reset-choice">Texte par défaut</button>
-            </div>
-            <p style="margin:1rem 0 0; font-size:0.89rem; padding:0.75rem; background:var(--slate-soft); border-radius:10px;">
-              <strong>Ce qu’il faut retenir :</strong> Sarah prouve qu’une femme n’est pas réduite à sa maladie ni à sa productivité. En acceptant ses failles et la solidarité invisible d’une perruque venue de loin, elle transforme la douleur en combat pour la dignité.
-            </p>
-          </div>
+        <div class="panel-card reveal">
+          <h3>Repères sur <em>La Tresse</em></h3>
+          <ul class="fact-list">
+            <li><strong>Autrice :</strong> Laetitia Colombani, née en 1976 à Bordeaux (romancière, réalisatrice, scénariste et comédienne).</li>
+            <li><strong>Publication :</strong> 10 mai 2017 aux éditions Grasset (224 pages, grand format), suivi de la parution au Livre de poche le 30 mai 2018.</li>
+            <li><strong>Succès mondial :</strong> vendu à plus de deux millions d’exemplaires, traduit en quarante langues et récompensé par plus de vingt prix littéraires.</li>
+            <li><strong>Autres adaptations :</strong> un album jeunesse centré sur Smita (<em>La Tresse ou le Voyage de Lalita</em>, Grasset, 2018) et une bande dessinée (éditions Soleil, 2022, 128 pages, Lylian et Algésiras).</li>
+            <li><strong>Film :</strong> réalisé par Laetitia Colombani (scénario avec Sarah Kaminsky, musique de Ludovico Einaudi), sorti en France le 29 novembre 2023 (120 min), avec <strong>Kim Raver</strong> dans le rôle de Sarah.</li>
+          </ul>
         </div>
-
-        <details class="rubric-box reveal">
-          <summary>Grille d’auto-évaluation du Lapbook (20 points)</summary>
-          <p style="margin:0.5rem 0 0.75rem; font-size:0.86rem; color:var(--ink-muted);">Coche les critères déjà réussis sur ton projet (papier ou numérique) :</p>
-          <div id="rubric-list"></div>
-          <div class="rubric-total" id="rubric-total">Total coché : 20 / 20</div>
-        </details>
       </div>
     </section>
   </main>
@@ -2541,64 +2470,7 @@
       });
 
       renderQuizQ();
-
-      /* ---------- 13. Bloc "Raisons de mon choix" éditable ---------- */
-      const DEFAULT_CHOICE = "J’ai choisi Sarah parce que son histoire montre une pression très actuelle : devoir rester forte et performante en permanence, même face à la maladie. Ce qui m’a marqué(e), c’est son évolution : passer d’une femme qui contrôle tout dans le secret à une mère qui assume ses failles pour vivre une vraie vie.";
-      const choiceEditor = document.getElementById("choice-editor");
-      const choiceSaved = document.getElementById("choice-saved");
-
-      try {
-        const saved = localStorage.getItem("sarah_choice_note");
-        choiceEditor.value = saved !== null ? saved : DEFAULT_CHOICE;
-      } catch (e) {
-        choiceEditor.value = DEFAULT_CHOICE;
-      }
-
-      choiceEditor.addEventListener("input", function () {
-        try {
-          localStorage.setItem("sarah_choice_note", choiceEditor.value);
-          choiceSaved.textContent = "Sauvegardé automatiquement";
-        } catch (e) {
-          choiceSaved.textContent = "Modification active (temporaire)";
-        }
-      });
-
-      document.getElementById("btn-reset-choice").addEventListener("click", function () {
-        choiceEditor.value = DEFAULT_CHOICE;
-        try { localStorage.removeItem("sarah_choice_note"); } catch (e) {}
-        choiceSaved.textContent = "Texte par défaut restauré";
-      });
-
-      /* ---------- 14. Auto-évaluation sur 20 ---------- */
-      const rubric = [
-        { label: "Le travail rendu répond bien au principe du lapbook", pts: 3 },
-        { label: "Le travail est soigné, esthétique", pts: 3 },
-        { label: "Le travail rendu reflète bien le personnage étudié", pts: 2 },
-        { label: "Maîtrise de la langue", pts: 4 },
-        { label: "Les informations sur le personnage sont bien présentes", pts: 4 },
-        { label: "Les mots clés sont pertinents", pts: 4 }
-      ];
-      const rubricList = document.getElementById("rubric-list");
-      const rubricTotal = document.getElementById("rubric-total");
-
-      function updateRubric() {
-        let sum = 0;
-        rubricList.querySelectorAll("input[type='checkbox']").forEach(function (cb) {
-          if (cb.checked) sum += Number(cb.dataset.pts);
-        });
-        rubricTotal.textContent = "Total coché : " + sum + " / 20";
-      }
-
-      rubric.forEach(function (r, i) {
-        const row = document.createElement("div");
-        row.className = "rubric-item";
-        const id = "rub-" + i;
-        row.innerHTML = '<label for="' + id + '"><input type="checkbox" id="' + id + '" data-pts="' + r.pts + '" checked><span>' + r.label + '</span></label><strong>' + r.pts + ' pts</strong>';
-        row.querySelector("input").addEventListener("change", updateRubric);
-        rubricList.appendChild(row);
-      });
-      updateRubric();
     })();
   </script>
 </body>
-  </html>
+</html>
