@@ -3,150 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lapbook A5 - Sarah Cohen (La Tresse)</title>
+    <title>Lapbook - Sarah Cohen (La Tresse)</title>
     <style>
         :root {
-            --bg-color: #0d1b2a;
-            --panel-bg: #e0e1dd;
-            --accent-gold: #d4af37;
-            --accent-red: #9e2a2b;
-            --text-dark: #1b263b;
+            --bg-color: #0b192c; /* Bleu nuit hivernal */
+            --panel-bg: #f8f9fa; /* Blanc neige */
+            --accent: #d4af37; /* Or pour le côté "Executive" */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
         }
 
         body {
-            font-family: 'Georgia', serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-dark);
+            color: var(--text-light);
             margin: 0;
             padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            background-image: radial-gradient(circle at 50% 50%, #1b263b 0%, #0d1b2a 100%);
-            min-height: 100vh;
         }
 
-        .header {
+        h1 {
+            color: var(--accent);
             text-align: center;
-            color: var(--panel-bg);
-            margin-bottom: 20px;
+            margin-bottom: 5px;
         }
 
-        .header h1 {
-            color: var(--accent-gold);
-            font-size: 1.8em;
-            margin: 0 0 5px 0;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .header p {
+        .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
             font-style: italic;
-            color: #778da9;
-            font-size: 0.9em;
-            margin: 0;
+            color: #bdc3c7;
         }
 
-        /* --- Conteneur Triptyque (Proportions A4 paysage = 1 A5 central + 2 rabats A6) --- */
-        .lapbook-a5 {
+        /* Triptyque Container */
+        .triptyque {
             display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
             width: 100%;
-            max-width: 1122px; /* A4 en pixels (300dpi approx ratio) */
-            aspect-ratio: 297 / 210; /* Ratio exact d'un A4 paysage */
-            background-color: transparent;
-            gap: 5px;
+            justify-content: center;
         }
 
-        .volet {
+        .panel {
             background-color: var(--panel-bg);
-            border-radius: 4px;
-            padding: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-            overflow-y: auto;
-            border-top: 4px solid var(--accent-red);
-            box-sizing: border-box;
+            color: var(--text-dark);
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-top: 5px solid var(--accent);
         }
 
-        .volet-lateral {
-            flex: 0 0 25%; /* 74mm sur 297mm */
-        }
-
-        .volet-central {
-            flex: 0 0 50%; /* 148mm sur 297mm */
-            border-top: 4px solid var(--accent-gold);
-        }
-
-        h2 {
+        .panel h2 {
             color: var(--bg-color);
-            border-bottom: 2px solid var(--accent-gold);
-            padding-bottom: 5px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
             margin-top: 0;
-            font-family: 'Arial', sans-serif;
-            text-transform: uppercase;
-            font-size: 1em;
-            text-align: center;
         }
 
-        /* --- Volet Gauche : Itinéraire --- */
+        /* --- VOLET GAUCHE : Accordéon --- */
         details {
-            background: #ffffff;
-            margin-bottom: 8px;
-            border-radius: 4px;
-            border-left: 3px solid var(--accent-red);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            background: #fff;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            overflow: hidden;
         }
         
         summary {
-            padding: 8px;
+            padding: 15px;
             font-weight: bold;
-            font-size: 0.8em;
             cursor: pointer;
-            background-color: #f8f9fa;
-            font-family: 'Arial', sans-serif;
-            list-style-type: "▶ ";
+            background-color: #ecf0f1;
+            transition: background 0.3s;
         }
 
-        details[open] summary {
-            list-style-type: "▼ ";
-            background-color: #e9ecef;
+        summary:hover {
+            background-color: #e0e6ed;
         }
 
         details p {
-            padding: 8px;
+            padding: 15px;
             margin: 0;
-            font-size: 0.75em;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
-        /* --- Volet Centre : Portrait --- */
-        .fleur-portrait {
+        /* --- VOLET CENTRE : Cartes Portrait (Flip Cards) --- */
+        .grid-portrait {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 15px;
-            height: calc(100% - 40px);
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
         }
 
-        .carte-interactive {
+        .flip-card {
             background-color: transparent;
+            width: 100%;
+            height: 120px;
             perspective: 1000px;
         }
 
-        .carte-inner {
+        .flip-card-inner {
             position: relative;
             width: 100%;
             height: 100%;
             text-align: center;
-            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transition: transform 0.6s;
             transform-style: preserve-3d;
-            cursor: pointer;
         }
 
-        .carte-interactive:hover .carte-inner {
+        .flip-card:hover .flip-card-inner {
             transform: rotateY(180deg);
         }
 
-        .carte-recto, .carte-verso {
+        .flip-card-front, .flip-card-back {
             position: absolute;
             width: 100%;
             height: 100%;
@@ -154,193 +127,188 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: 8px;
             padding: 10px;
             box-sizing: border-box;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        .carte-recto {
+        .flip-card-front {
             background-color: var(--bg-color);
-            color: var(--panel-bg);
-            font-family: 'Arial', sans-serif;
-            font-size: 0.9em;
+            color: white;
             font-weight: bold;
-            border: 2px solid var(--accent-gold);
+            border: 2px solid var(--accent);
         }
 
-        .carte-verso {
-            background-color: #ffffff;
+        .flip-card-back {
+            background-color: white;
             color: var(--text-dark);
             transform: rotateY(180deg);
             border: 1px solid #ccc;
-            font-size: 0.75em;
-            line-height: 1.3;
+            font-size: 0.9em;
+            line-height: 1.4;
         }
 
-        /* --- Volet Droit : Enveloppe & Mots-clés --- */
-        .enveloppe {
-            background-color: #f4a261;
-            padding: 15px 10px;
-            border-radius: 4px;
+        /* --- VOLET DROIT : Enveloppe et Mots clés --- */
+        .envelope {
+            background-color: #f1c40f;
+            padding: 20px;
+            border-radius: 5px;
             text-align: center;
             cursor: pointer;
             position: relative;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
             transition: transform 0.2s;
-            margin-bottom: 10px;
-            border: 1px solid #e76f51;
-            font-size: 0.8em;
+            margin-bottom: 20px;
         }
 
-        .enveloppe:hover {
-            transform: translateY(-3px);
+        .envelope:hover {
+            transform: scale(1.02);
         }
 
-        .citation-box {
-            background: #ffffff;
-            padding: 10px;
-            border-radius: 4px;
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 50px solid #f39c12;
+        }
+
+        .quote-display {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
             font-style: italic;
-            margin-top: 10px;
-            min-height: 70px;
+            margin-top: 15px;
+            min-height: 80px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             font-weight: bold;
             color: var(--bg-color);
-            border-left: 3px solid var(--accent-gold);
-            font-size: 0.85em;
-            text-align: center;
         }
 
-        .mots-cles {
+        .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 15px;
-            justify-content: center;
+            gap: 10px;
         }
 
         .tag {
             background-color: var(--bg-color);
-            color: var(--panel-bg);
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.7em;
-            font-family: 'Arial', sans-serif;
-            border: 1px solid var(--accent-gold);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            border: 1px solid var(--accent);
         }
 
-        .tag.rouge { border-color: var(--accent-red); color: #ffadad; }
-        
-        /* Adaptation pour petits écrans */
-        @media (max-width: 768px) {
-            .lapbook-a5 {
-                flex-direction: column;
-                aspect-ratio: auto;
-            }
-            .volet { margin-bottom: 10px; height: auto; }
-            .fleur-portrait { height: 300px; }
-        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>Sarah Cohen</h1>
-        <p>Lapbook A5 — La Tresse, Laetitia Colombani</p>
-    </div>
+    <h1>Lapbook : Sarah Cohen</h1>
+    <div class="subtitle">La Tresse, de Laetitia Colombani | Dire NON à l'injonction de perfection</div>
 
-    <div class="lapbook-a5">
+    <div class="triptyque">
         
-        <!-- VOLET GAUCHE (Rabat A6) -->
-        <div class="volet volet-lateral">
-            <h2>Itinéraire</h2>
+        <!-- VOLET GAUCHE -->
+        <div class="panel">
+            <h2>Informations utiles</h2>
+            <p><strong>L'itinéraire de Sarah :</strong></p>
             
             <details>
                 <summary>1. Une vie minutée</summary>
-                <p>Avocate associée brillante, Sarah vit à cent à l'heure et a vaincu le "plafond de verre".</p>
+                <p>Avocate associée reconnue, Sarah vit à cent à l'heure entre son travail très exigeant et ses enfants. Elle a vaincu le "plafond de verre".</p>
             </details>
             <details>
-                <summary>2. Diagnostic</summary>
-                <p>Découverte d'un cancer du sein. Refusant d'être faible, elle cache sa maladie à tous.</p>
+                <summary>2. Le choc du diagnostic</summary>
+                <p>Découverte d'un cancer du sein. Refusant d'être vue comme faible, elle décide de cacher sa maladie à ses enfants et à son cabinet.</p>
             </details>
             <details>
-                <summary>3. La trahison</summary>
-                <p>Inès l'aperçoit à l'hôpital. La nouvelle se répand comme "une étincelle sur de la poudre".</p>
+                <summary>3. La trahison d'Inès</summary>
+                <p>Sa collaboratrice l'aperçoit à l'hôpital. La nouvelle se répand comme "une étincelle sur de la poudre", brisant leur pacte de silence.</p>
             </details>
             <details>
-                <summary>4. Mise à l'écart</summary>
-                <p>Elle subit une "violence chic en costume trois-pièces" et est écartée des dossiers.</p>
+                <summary>4. La mise à l'écart</summary>
+                <p>Victime d'une "violence chic en costume trois-pièces", on l'écarte insidieusement des gros dossiers pour la remplacer par Gary Curst.</p>
             </details>
             <details>
-                <summary>5. Renaissance</summary>
-                <p>Dans un salon, elle se fait raser la tête, accepte sa faille et décide d'attaquer son cabinet.</p>
+                <summary>5. Le tournant et la renaissance</summary>
+                <p>Au salon de perruques, elle se fait raser la tête, accepte sa vulnérabilité, et choisit de se battre pour de vrai : elle va monter son propre cabinet.</p>
             </details>
         </div>
 
-        <!-- VOLET CENTRE (Format A5 complet) -->
-        <div class="volet volet-central">
-            <h2>Portrait de Sarah</h2>
-            
-            <div class="fleur-portrait">
-                <div class="carte-interactive">
-                    <div class="carte-inner">
-                        <div class="carte-recto">Identité</div>
-                        <div class="carte-verso">Montréal (Canada).<br>Divorcée (2 fois).<br>Mère de 3 enfants.</div>
+        <!-- VOLET CENTRE -->
+        <div class="panel">
+            <h2>Portrait du personnage</h2>
+            <div class="grid-portrait">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">Identité</div>
+                        <div class="flip-card-back">Vit à Montréal, Canada.<br>Religion juive.</div>
                     </div>
                 </div>
-                <div class="carte-interactive">
-                    <div class="carte-inner">
-                        <div class="carte-recto">Métier</div>
-                        <div class="carte-verso">Avocate associée très haut placée chez Johnson & Lockwood.</div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">Famille</div>
+                        <div class="flip-card-back">Divorcée 2 fois.<br>Mère de 3 enfants (des jumeaux et Hannah).</div>
                     </div>
                 </div>
-                <div class="carte-interactive">
-                    <div class="carte-inner">
-                        <div class="carte-recto">Physique</div>
-                        <div class="carte-verso">Tailleurs parfaits puis alopécie (crâne rasé, perruque humaine).</div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">Profession</div>
+                        <div class="flip-card-back">Avocate associée très haut placée chez Johnson & Lockwood.</div>
                     </div>
                 </div>
-                <div class="carte-interactive">
-                    <div class="carte-inner">
-                        <div class="carte-recto">Caractère</div>
-                        <div class="carte-verso">Combative et exigeante, mais mère tendre et bienveillante.</div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">Physique</div>
+                        <div class="flip-card-back">Soignée (tailleurs). Puis affaiblie par la maladie (teint pâle, alopécie).</div>
                     </div>
                 </div>
-                <div class="carte-interactive" style="grid-column: span 2;">
-                    <div class="carte-inner">
-                        <div class="carte-recto" style="border-color: var(--accent-red);">Bilan</div>
-                        <div class="carte-verso">En assumant sa vulnérabilité et grâce à une perruque du bout du monde, elle retrouve sa vraie force et refuse l'injonction de perfection.</div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">Caractère</div>
+                        <div class="flip-card-back">Déterminée, combative, ambitieuse, mais aussi mère tendre.</div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">Ce qu'il faut retenir</div>
+                        <div class="flip-card-back">Elle apprend à accepter ses failles et refuse que sa vie soit un mensonge.</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- VOLET DROIT (Rabat A6) -->
-        <div class="volet volet-lateral">
-            <h2>Extraits & Mots</h2>
+        <!-- VOLET DROIT -->
+        <div class="panel">
+            <h2>Extraits marquants</h2>
             
-            <div class="enveloppe" onclick="tirerCitation()">
-                <div style="font-weight: bold; color: #7f311c; font-family: 'Arial', sans-serif;">
-                    ✉️ Extraits<br><span style="font-size: 0.8em; font-weight: normal;">(Cliquez)</span>
+            <div class="envelope" onclick="nextQuote()">
+                <div style="margin-top: 40px; font-weight: bold; color: #d35400;">
+                    ✉️ Cliquez pour ouvrir l'enveloppe
                 </div>
             </div>
             
-            <div class="citation-box" id="boite-citation">
-                "La bombe est lâchée..."
+            <div class="quote-display" id="quote-box">
+                "La bombe est lâchée. Elle vient d'exploser..."
             </div>
 
-            <h2 style="margin-top: 15px;">Mots-clés</h2>
-            <div class="mots-cles">
+            <h2 style="margin-top: 30px;">Mots-clés</h2>
+            <div class="tags">
                 <span class="tag">Injonction sociale</span>
-                <span class="tag tag.rouge">Plafond de verre</span>
+                <span class="tag">Plafond de verre</span>
+                <span class="tag">Cancer du sein</span>
                 <span class="tag">Secret</span>
-                <span class="tag tag.rouge">Trahison</span>
+                <span class="tag">Trahison</span>
                 <span class="tag">Alopécie</span>
-                <span class="tag tag.rouge">Amazone</span>
+                <span class="tag">Amazone</span>
                 <span class="tag">Renaissance</span>
             </div>
         </div>
@@ -348,28 +316,22 @@
     </div>
 
     <script>
-        const citations = [
-            "« La bombe est lâchée. Elle vient d'exploser... »",
-            "« C'est une violence chic en costume trois-pièces. »",
-            "« Tu es une amazone, maman. »",
-            "« L'image dans le miroir doit être votre alliée. »",
-            "« L'univers travaille de concert à sa guérison. »"
+        // Array des citations pour l'enveloppe interactive
+        const quotes = [
+            "« La bombe est lâchée. Elle vient d'exploser là dans le cabinet de ce médecin... »",
+            "« C'est une violence chic, une violence parfumée, une violence en costume trois-pièces. »",
+            "« Tu es une amazone, maman. » (Hannah)",
+            "« L'image que vous renvoie le miroir doit être votre alliée, non votre ennemie. »",
+            "« Elle se dit alors que l'univers travaille de concert à sa guérison. »"
         ];
         
-        let indexCitation = 0;
+        let currentQuoteIndex = 0;
         
-        function tirerCitation() {
-            indexCitation = (indexCitation + 1) % citations.length;
-            const boite = document.getElementById('boite-citation');
-            
-            boite.style.opacity = 0;
-            setTimeout(() => {
-                boite.innerText = citations[indexCitation];
-                boite.style.opacity = 1;
-            }, 200);
+        // Fonction pour changer la citation
+        function nextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            document.getElementById('quote-box').innerText = quotes[currentQuoteIndex];
         }
-
-        document.getElementById('boite-citation').style.transition = "opacity 0.2s ease-in-out";
     </script>
 
 </body>
